@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:part_builder",
+  "cost": 4,
+  "pattern": "tinkers_create:press_plate",
+  "pattern_item": [
+    {
+      "tag": "tconstruct:patterns/default"
+    },
+    {
+      "item": "tinkers_create:press_head_part_gold_cast"
+    }
+  ],
+  "result": {
+    "item": "tinkers_create:press_head_part"
+  }
+}

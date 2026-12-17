@@ -1,0 +1,76 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#head",
+          "uv": [
+            0.0,
+            4.0,
+            10.0,
+            14.0
+          ]
+        },
+        "east": {
+          "texture": "#head",
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            4.0
+          ]
+        },
+        "north": {
+          "texture": "#head",
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            4.0
+          ]
+        },
+        "south": {
+          "texture": "#head",
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            4.0
+          ]
+        },
+        "up": {
+          "texture": "#head",
+          "uv": [
+            0.0,
+            4.0,
+            10.0,
+            14.0
+          ]
+        },
+        "west": {
+          "texture": "#head",
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            4.0
+          ]
+        }
+      },
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        4,
+        13
+      ]
+    }
+  ],
+  "textures": {
+    "head": "tinkers_create:block/assembled_press_head",
+    "particle": "tinkers_create:block/assembled_press_head"
+  }
+}

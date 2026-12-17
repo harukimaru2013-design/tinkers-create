@@ -1,0 +1,23 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "tag": "forge:ingots/cobalt"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "tag": "forge:ingots/cobalt"
+    }
+  ],
+  "level": 1,
+  "result": "tconstruct:lightweight",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": {
+    "tag": "tconstruct:modifiable/harvest"
+  }
+}

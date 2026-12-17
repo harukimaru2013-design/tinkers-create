@@ -1,0 +1,39 @@
+[0112月2026 08:36:29.359] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgedatauserdev, --assetIndex, 5, --assetsDir, C:\Users\haruk\.gradle\caches\forge_gradle\assets, --gameDir, ., --fml.forgeVersion, 47.4.26, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, --mod, tinkers_create, --all, --output, C:\Users\haruk\IdeaProjects\Tinkers Create\src\generated\resources, --existing, C:\Users\haruk\IdeaProjects\Tinkers Create\src\main\resources]
+[0112月2026 08:36:29.371] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.20 by Microsoft; OS Windows 11 arch amd64 version 10.0
+[0112月2026 08:36:29.631] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgedatauserdev
+[0112月2026 08:36:29.738] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/C:/Users/haruk/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23128!/ Service=ModLauncher Env=CLIENT
+[0112月2026 08:36:30.197] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file C:\Users\haruk\.gradle\caches\modules-2\files-2.1\net.minecraftforge\javafmllanguage\1.20.1-47.4.26\b34024cd3d140dbdac1f1463cc987312829967e7\javafmllanguage-1.20.1-47.4.26.jar is missing mods.toml file
+[0112月2026 08:36:30.205] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file C:\Users\haruk\.gradle\caches\modules-2\files-2.1\net.minecraftforge\lowcodelanguage\1.20.1-47.4.26\aa38660b6c63a6de0e1f7367f6fecd6e7dd6784e\lowcodelanguage-1.20.1-47.4.26.jar is missing mods.toml file
+[0112月2026 08:36:30.210] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file C:\Users\haruk\.gradle\caches\modules-2\files-2.1\net.minecraftforge\mclanguage\1.20.1-47.4.26\45119a275d0f41d367e536d1ed0fee54329662a0\mclanguage-1.20.1-47.4.26.jar is missing mods.toml file
+[0112月2026 08:36:30.221] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file C:\Users\haruk\.gradle\caches\modules-2\files-2.1\net.minecraftforge\fmlcore\1.20.1-47.4.26\f8066b782ca4beb4dc93101366902ca120a7ce74\fmlcore-1.20.1-47.4.26.jar is missing mods.toml file
+[0112月2026 08:36:30.629] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: Found 1 dependencies adding them to mods collection
+[0112月2026 08:36:39.043] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[0112月2026 08:36:39.071] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgedatauserdev' with arguments [--gameDir, ., --assetsDir, C:\Users\haruk\.gradle\caches\forge_gradle\assets, --assetIndex, 5, --mod, tinkers_create, --all, --output, C:\Users\haruk\IdeaProjects\Tinkers Create\src\generated\resources, --existing, C:\Users\haruk\IdeaProjects\Tinkers Create\src\main\resources]
+[0112月2026 08:36:40.093] [main/INFO] [mixin/]: Remapping refMap backend-flywheel.refmap.json using C:\Users\haruk\IdeaProjects\Tinkers Create\build\createSrgToMcp\output.srg
+[0112月2026 08:36:40.095] [main/INFO] [mixin/]: Remapping refMap flywheel.refmap.json using C:\Users\haruk\IdeaProjects\Tinkers Create\build\createSrgToMcp\output.srg
+[0112月2026 08:36:40.100] [main/INFO] [mixin/]: Remapping refMap ponder.refmap.json using C:\Users\haruk\IdeaProjects\Tinkers Create\build\createSrgToMcp\output.srg
+[0112月2026 08:36:40.100] [main/INFO] [mixin/]: Remapping refMap ponder.refmap.json using C:\Users\haruk\IdeaProjects\Tinkers Create\build\createSrgToMcp\output.srg
+[0112月2026 08:36:40.111] [main/INFO] [mixin/]: Remapping refMap create.refmap.json using C:\Users\haruk\IdeaProjects\Tinkers Create\build\createSrgToMcp\output.srg
+[0112月2026 08:36:40.877] [main/WARN] [mixin/]: Error loading class: xaero/map/gui/GuiMap (java.lang.ClassNotFoundException: xaero.map.gui.GuiMap)
+[0112月2026 08:36:40.877] [main/WARN] [mixin/]: @Mixin target xaero.map.gui.GuiMap was not found create.mixins.json:compat.xaeros.XaeroFullscreenMapAccessor
+[0112月2026 08:36:40.880] [main/WARN] [mixin/]: Error loading class: xaero/map/gui/GuiMap (java.lang.ClassNotFoundException: xaero.map.gui.GuiMap)
+[0112月2026 08:36:40.880] [main/WARN] [mixin/]: @Mixin target xaero.map.gui.GuiMap was not found create.mixins.json:compat.xaeros.XaeroFullscreenMapMixin
+[0112月2026 08:36:41.502] [main/INFO] [net.minecraftforge.data.loading.DatagenModLoader/]: Initializing Data Gatherer for mods [tinkers_create]
+[0112月2026 08:36:41.508] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[0112月2026 08:36:50.468] [modloading-worker-0/INFO] [com.simibubi.create.Create/]: Create 6.0.8 initializing! Commit hash: 1a1a9a2819b4f89f78caec41b55ed8cb222fa24b
+[0112月2026 08:36:50.519] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.26, for MC 1.20.1 with MCP 20230612.114412
+[0112月2026 08:36:50.520] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v47.4.26 Initialized
+[0112月2026 08:37:00.748] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/haruk/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.26_mapped_official_1.20.1/forge-1.20.1-47.4.26_mapped_official_1.20.1-recomp.jar%23191!/assets/.mcassetsroot' uses unexpected schema
+[0112月2026 08:37:00.748] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/haruk/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.26_mapped_official_1.20.1/forge-1.20.1-47.4.26_mapped_official_1.20.1-recomp.jar%23191!/data/.mcassetsroot' uses unexpected schema
+[0112月2026 08:37:01.673] [main/INFO] [net.minecraft.data.DataGenerator/]: Starting provider: Tinkers Create Textures
+[0112月2026 08:37:14.090] [main/INFO] [net.minecraft.data.DataGenerator/]: Tinkers Create Textures finished after 12417 ms
+[0112月2026 08:37:14.091] [main/INFO] [net.minecraft.data.DataGenerator/]: Starting provider: Item Models: tinkers_create
+[0112月2026 08:37:14.124] [main/INFO] [net.minecraft.data.DataGenerator/]: Item Models: tinkers_create finished after 33 ms
+[0112月2026 08:37:14.124] [main/INFO] [net.minecraft.data.DataGenerator/]: Starting provider: Block States: tinkers_create
+[0112月2026 08:37:14.286] [main/INFO] [net.minecraft.data.DataGenerator/]: Block States: tinkers_create finished after 162 ms
+[0112月2026 08:37:14.287] [main/INFO] [net.minecraft.data.DataGenerator/]: Starting provider: Languages: ja_jp
+[0112月2026 08:37:14.289] [main/INFO] [net.minecraft.data.DataGenerator/]: Languages: ja_jp finished after 1 ms
+[0112月2026 08:37:14.289] [main/INFO] [net.minecraft.data.DataGenerator/]: Starting provider: Languages: en_us
+[0112月2026 08:37:14.290] [main/INFO] [net.minecraft.data.DataGenerator/]: Languages: en_us finished after 0 ms
+[0112月2026 08:37:14.291] [main/INFO] [net.minecraft.data.DataGenerator/]: All providers took: 12618 ms
+[0112月2026 08:37:14.421] [main/INFO] [net.minecraft.data.HashCache/]: Caching: total files: 962, old count: 282, new count: 963, removed stale: 0, written: 680

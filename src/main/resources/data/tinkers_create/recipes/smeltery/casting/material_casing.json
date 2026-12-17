@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:basin_casting_material",
+  "cast": {
+    "tag": "forge:stripped_logs"
+  },
+  "cast_consumed": true,
+  "item_cost": 1,
+  "result": "tinkers_create:material_casing"
+}

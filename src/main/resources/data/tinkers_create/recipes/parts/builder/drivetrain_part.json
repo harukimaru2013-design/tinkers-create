@@ -1,0 +1,16 @@
+{
+  "type": "tconstruct:part_builder",
+  "cost": 2,
+  "pattern": "tinkers_create:shaft",
+  "pattern_item": [
+    {
+      "tag": "tconstruct:patterns/default"
+    },
+    {
+      "item": "tinkers_create:drivetrain_part_gold_cast"
+    }
+  ],
+  "result": {
+    "item": "tinkers_create:drivetrain_part"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "#tinkers_create:casts/multi_use/frame_part",
+    "#tinkers_create:casts/multi_use/press_head_part",
+    "#tinkers_create:casts/multi_use/drivetrain_part"
+  ]
+}

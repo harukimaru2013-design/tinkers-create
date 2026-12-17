@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "cast": {
+    "tag": "tinkers_create:casts/multi_use/drivetrain_part"
+  },
+  "item_cost": 2,
+  "result": "tinkers_create:drivetrain_part"
+}

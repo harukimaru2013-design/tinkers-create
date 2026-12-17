@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:item_part_builder",
+  "pattern": "tinkers_create:casing",
+  "pattern_item": {
+    "tag": "tconstruct:casts/sand"
+  },
+  "result": "tinkers_create:frame_part_sand_cast",
+  "title_key": "tconstruct:sand_cast"
+}

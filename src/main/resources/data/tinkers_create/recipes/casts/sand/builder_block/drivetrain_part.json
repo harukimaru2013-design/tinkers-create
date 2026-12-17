@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:item_part_builder",
+  "pattern": "tinkers_create:shaft",
+  "pattern_item": {
+    "tag": "forge:sand/colorless"
+  },
+  "result": {
+    "count": 4,
+    "item": "tinkers_create:drivetrain_part_sand_cast"
+  },
+  "title_key": "tconstruct:sand_cast"
+}

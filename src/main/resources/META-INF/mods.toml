@@ -1,0 +1,45 @@
+modLoader = "javafml"
+loaderVersion = "${loader_version_range}"
+license = "${mod_license}"
+
+[[mods]]
+modId = "tinkers_create"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "${mod_authors}"
+description = '''${mod_description}'''
+
+[[dependencies.tinkers_create]]
+modId = "forge"
+mandatory = true
+versionRange = "${forge_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.tinkers_create]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.tinkers_create]]
+modId = "create"
+mandatory = true
+versionRange = "[6.0.8,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.tinkers_create]]
+modId = "tconstruct"
+mandatory = true
+versionRange = "[3.12.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.tinkers_create]]
+modId = "mantle"
+mandatory = true
+versionRange = "[1.11.0,)"
+ordering = "AFTER"
+side = "BOTH"

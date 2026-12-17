@@ -1,0 +1,117 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "east": {
+          "texture": "#pole",
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#pole",
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#pole",
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#pole",
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        6,
+        4,
+        6
+      ],
+      "to": [
+        10,
+        14,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#pole",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            13.0
+          ]
+        },
+        "north": {
+          "texture": "#pole",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            13.0
+          ]
+        },
+        "south": {
+          "texture": "#pole",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#pole",
+          "uv": [
+            11.0,
+            0.0,
+            15.0,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#pole",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            13.0
+          ]
+        }
+      },
+      "from": [
+        6,
+        14,
+        6
+      ],
+      "to": [
+        10,
+        27,
+        10
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "tinkers_create:block/assembled_press_pole",
+    "pole": "tinkers_create:block/assembled_press_pole"
+  }
+}

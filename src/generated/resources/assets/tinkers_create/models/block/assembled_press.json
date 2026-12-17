@@ -1,0 +1,145 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#casing",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#casing",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#casing",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#top",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#side",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bottom",
+          "tintindex": 1
+        },
+        "north": {
+          "texture": "#casing",
+          "tintindex": 1
+        },
+        "south": {
+          "texture": "#casing",
+          "tintindex": 1
+        }
+      },
+      "from": [
+        2,
+        4,
+        1
+      ],
+      "to": [
+        14,
+        14,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#casing_top",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#casing_top",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#casing_top",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#side",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        2,
+        0
+      ],
+      "to": [
+        2,
+        14,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#casing_top",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#casing_top",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#casing_top",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#side",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        14,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "bottom": "tinkers_create:block/assembled_press_bottom",
+    "casing": "tinkers_create:block/assembled_press_casing",
+    "casing_top": "tinkers_create:block/assembled_press_casing_top",
+    "particle": "tinkers_create:block/assembled_press_side",
+    "side": "tinkers_create:block/assembled_press_side",
+    "top": "tinkers_create:block/assembled_press_top"
+  }
+}

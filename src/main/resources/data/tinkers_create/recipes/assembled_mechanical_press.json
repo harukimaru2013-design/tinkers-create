@@ -1,0 +1,5 @@
+{
+  "type": "tinkers_create:machine_assembly",
+  "result": "tinkers_create:assembled_mechanical_press",
+  "core_item": "tinkers_create:press_head_part"
+}

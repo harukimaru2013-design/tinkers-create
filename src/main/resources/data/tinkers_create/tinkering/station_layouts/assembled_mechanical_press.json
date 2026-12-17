@@ -1,0 +1,36 @@
+{
+  "icon": {
+    "item": "tinkers_create:assembled_mechanical_press"
+  },
+  "input_slots": [
+    {
+      "filter": {
+        "item": "tinkers_create:frame_part"
+      },
+      "icon": "tinkers_create:frame_part",
+      "translation_key": "item.tinkers_create.frame_part",
+      "x": 15,
+      "y": 42
+    },
+    {
+      "filter": {
+        "item": "tinkers_create:press_head_part"
+      },
+      "icon": "tinkers_create:press_head_part",
+      "translation_key": "item.tinkers_create.press_head_part",
+      "x": 33,
+      "y": 22
+    },
+    {
+      "filter": {
+        "item": "tinkers_create:drivetrain_part"
+      },
+      "icon": "tinkers_create:drivetrain_part",
+      "translation_key": "item.tinkers_create.drivetrain_part",
+      "x": 51,
+      "y": 42
+    }
+  ],
+  "sortIndex": 100,
+  "translation_key": "block.tinkers_create.assembled_mechanical_press"
+}

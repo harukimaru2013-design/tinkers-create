@@ -1,0 +1,8 @@
+{
+  "type": "tconstruct:table_casting_material",
+  "cast": {
+    "tag": "tinkers_create:casts/multi_use/frame_part"
+  },
+  "item_cost": 6,
+  "result": "tinkers_create:frame_part"
+}
