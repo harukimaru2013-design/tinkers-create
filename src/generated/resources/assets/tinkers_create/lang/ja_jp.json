@@ -2,6 +2,8 @@
   "block.tinkers_create.assembled_mechanical_press": "組み立て式メカニカルプレス",
   "block.tinkers_create.material_casing": "素材ケーシング",
   "block.tinkers_create.material_casing.named": "%sのケーシング",
+  "block.tinkers_create.material_shaft": "素材シャフト",
+  "block.tinkers_create.material_shaft.named": "%sのシャフト",
   "item.tinkers_create.drivetrain_part": "シャフト",
   "item.tinkers_create.drivetrain_part_gold_cast": "金のシャフト型",
   "item.tinkers_create.drivetrain_part_sand_cast": "砂のシャフト型",
@@ -15,6 +17,7 @@
   "pattern.tinkers_create.press_plate": "プレスプレート",
   "pattern.tinkers_create.shaft": "シャフト",
   "tooltip.tinkers_create.material_casing.desc": "鋳造盤で樹皮を剥いた原木に溶融金属を注いで作成",
+  "tooltip.tinkers_create.material_shaft.desc": "鋳造盤でシャフトに溶融金属を注いで作成（Createのシャフトとして使用可能）",
   "tooltip.tinkers_create.modifier.autosmelt": "  自動製錬 Lv.%s: 対応するかまど精錬レシピの結果に変換",
   "tooltip.tinkers_create.modifier.diamond": "  ダイヤモンド Lv.%s: 採掘速度上昇→加工速度UP、耐久値上昇→消費応力軽減",
   "tooltip.tinkers_create.modifier.fortune": "  幸運 Lv.%s: 加工結果を追加でもう1セット (確率 %s)",
@@ -40,8 +43,5 @@
   "tooltip.tinkers_create.role.core": "プレスプレート (加工速度の基準に影響)",
   "tooltip.tinkers_create.role.drivetrain": "シャフト (消費応力・特殊効果に影響)",
   "tooltip.tinkers_create.role.frame": "ケーシング (全ステータス倍率に影響)",
-  "tooltip.tinkers_create.slot.core_block": "金属ブロック (加工速度・幸運に影響)",
-  "block.tinkers_create.material_shaft": "素材シャフト",
-  "block.tinkers_create.material_shaft.named": "%sのシャフト",
-  "tooltip.tinkers_create.material_shaft.desc": "鋳造盤でシャフトに溶融金属を注いで作成（Createのシャフトとして使用可能）"
+  "tooltip.tinkers_create.slot.core_block": "金属ブロック (加工速度・幸運に影響)"
 }

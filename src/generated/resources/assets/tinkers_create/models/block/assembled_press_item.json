@@ -137,63 +137,63 @@
       "faces": {
         "down": {
           "texture": "#head",
+          "tintindex": 2,
           "uv": [
             0.0,
             4.0,
             10.0,
             14.0
-          ],
-          "tintindex": 2
+          ]
         },
         "east": {
           "texture": "#head",
+          "tintindex": 2,
           "uv": [
             0.0,
             0.0,
             10.0,
             4.0
-          ],
-          "tintindex": 2
+          ]
         },
         "north": {
           "texture": "#head",
+          "tintindex": 2,
           "uv": [
             0.0,
             0.0,
             10.0,
             4.0
-          ],
-          "tintindex": 2
+          ]
         },
         "south": {
           "texture": "#head",
+          "tintindex": 2,
           "uv": [
             0.0,
             0.0,
             10.0,
             4.0
-          ],
-          "tintindex": 2
+          ]
         },
         "up": {
           "texture": "#head",
+          "tintindex": 2,
           "uv": [
             0.0,
             4.0,
             10.0,
             14.0
-          ],
-          "tintindex": 2
+          ]
         },
         "west": {
           "texture": "#head",
+          "tintindex": 2,
           "uv": [
             0.0,
             0.0,
             10.0,
             4.0
-          ],
-          "tintindex": 2
+          ]
         }
       },
       "from": [
@@ -211,43 +211,43 @@
       "faces": {
         "east": {
           "texture": "#pole",
+          "tintindex": 1,
           "uv": [
             6.0,
             6.0,
             10.0,
             16.0
-          ],
-          "tintindex": 1
+          ]
         },
         "north": {
           "texture": "#pole",
+          "tintindex": 1,
           "uv": [
             6.0,
             6.0,
             10.0,
             16.0
-          ],
-          "tintindex": 1
+          ]
         },
         "south": {
           "texture": "#pole",
+          "tintindex": 1,
           "uv": [
             6.0,
             6.0,
             10.0,
             16.0
-          ],
-          "tintindex": 1
+          ]
         },
         "west": {
           "texture": "#pole",
+          "tintindex": 1,
           "uv": [
             6.0,
             6.0,
             10.0,
             16.0
-          ],
-          "tintindex": 1
+          ]
         }
       },
       "from": [
@@ -265,53 +265,53 @@
       "faces": {
         "east": {
           "texture": "#pole",
+          "tintindex": 1,
           "uv": [
             6.0,
             0.0,
             10.0,
             13.0
-          ],
-          "tintindex": 1
+          ]
         },
         "north": {
           "texture": "#pole",
+          "tintindex": 1,
           "uv": [
             6.0,
             0.0,
             10.0,
             13.0
-          ],
-          "tintindex": 1
+          ]
         },
         "south": {
           "texture": "#pole",
+          "tintindex": 1,
           "uv": [
             6.0,
             0.0,
             10.0,
             13.0
-          ],
-          "tintindex": 1
+          ]
         },
         "up": {
           "texture": "#pole",
+          "tintindex": 1,
           "uv": [
             11.0,
             0.0,
             15.0,
             4.0
-          ],
-          "tintindex": 1
+          ]
         },
         "west": {
           "texture": "#pole",
+          "tintindex": 1,
           "uv": [
             6.0,
             0.0,
             10.0,
             13.0
-          ],
-          "tintindex": 1
+          ]
         }
       },
       "from": [
@@ -330,10 +330,10 @@
     "bottom": "tinkers_create:block/assembled_press_bottom",
     "casing": "tinkers_create:block/assembled_press_casing",
     "casing_top": "tinkers_create:block/assembled_press_casing_top",
-    "particle": "tinkers_create:block/assembled_press_side",
-    "side": "tinkers_create:block/assembled_press_side",
-    "top": "tinkers_create:block/assembled_press_top",
     "head": "tinkers_create:block/assembled_press_head",
-    "pole": "tinkers_create:block/assembled_press_pole"
+    "particle": "tinkers_create:block/assembled_press_side",
+    "pole": "tinkers_create:block/assembled_press_pole",
+    "side": "tinkers_create:block/assembled_press_side",
+    "top": "tinkers_create:block/assembled_press_top"
   }
 }

@@ -1,6 +1,13 @@
-// 1.20.1	2026-12-01T08:25:01.934314	Block States: tinkers_create
+// 1.20.1	2026-12-21T14:21:39.0399685	Block States: tinkers_create
 4dfe1f41aebab177d777141950b0f68df221ad34 assets/tinkers_create/blockstates/assembled_mechanical_press.json
+b3ffa5f2224f413e339e2af7dbed2f04e0956567 assets/tinkers_create/blockstates/material_casing.json
+e460b325d5e61703429c6bd968771ec00f334db2 assets/tinkers_create/blockstates/material_shaft.json
 f6b8f6213c858093f7aca7f17b54cb94459be257 assets/tinkers_create/models/block/assembled_press.json
 26f67c271b5861b4d9f74a97a8ac8d4be99310c8 assets/tinkers_create/models/block/assembled_press_head.json
+2e7120260f964f5b23a0b9a4628d70acec3f482b assets/tinkers_create/models/block/assembled_press_item.json
 b8f8dba8e4d3fa693100adad76ce16d8b18e5f13 assets/tinkers_create/models/block/assembled_press_pole.json
+4c6a3c5aa42825f2636503e59afcef776b176ff7 assets/tinkers_create/models/block/material_casing.json
+dcfc0ec48550863fd6f96d8d78f055ff457b37e9 assets/tinkers_create/models/block/material_shaft.json
 bab828347a139cf22bb731fb71df7f9e6747313d assets/tinkers_create/models/item/assembled_mechanical_press.json
+14f49265fd8714d8c8ad9ace15e7f23a8cde86dd assets/tinkers_create/models/item/material_casing.json
+ed0f4377fe429575925e2ff05f6dee6d5b6e0069 assets/tinkers_create/models/item/material_shaft.json
