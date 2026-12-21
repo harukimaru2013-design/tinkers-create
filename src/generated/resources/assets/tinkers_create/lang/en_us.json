@@ -8,9 +8,6 @@
   "item.tinkers_create.frame_part": "Casing",
   "item.tinkers_create.frame_part_gold_cast": "Gold Casing Cast",
   "item.tinkers_create.frame_part_sand_cast": "Sand Casing Cast",
-  "item.tinkers_create.press_head_part": "Press Plate",
-  "item.tinkers_create.press_head_part_gold_cast": "Gold Press Plate Cast",
-  "item.tinkers_create.press_head_part_sand_cast": "Sand Press Plate Cast",
   "itemGroup.tinkers_create": "Tinkers' Create",
   "material.create.andesite_alloy": "Andesite Alloy",
   "material.create.brass": "Brass",
@@ -42,5 +39,9 @@
   "tooltip.tinkers_create.press.unassembled": "Unassembled (Default: Iron)",
   "tooltip.tinkers_create.role.core": "Press Plate (Sets base processing speed)",
   "tooltip.tinkers_create.role.drivetrain": "Shaft (Impacts stress cost & traits)",
-  "tooltip.tinkers_create.role.frame": "Casing (Multiplies overall stats)"
+  "tooltip.tinkers_create.role.frame": "Casing (Multiplies overall stats)",
+  "tooltip.tinkers_create.slot.core_block": "Metal Block (Sets processing speed & traits)",
+  "block.tinkers_create.material_shaft": "Material Shaft",
+  "block.tinkers_create.material_shaft.named": "%s Shaft",
+  "tooltip.tinkers_create.material_shaft.desc": "Cast molten metal onto a Shaft in a Casting Basin (Usable as a Create Shaft)"
 }

@@ -16,6 +16,7 @@ import slimeknights.tconstruct.library.materials.definition.MaterialVariantId;
 import slimeknights.tconstruct.library.tools.part.IMaterialItem;
 import tinkers_create.TinkersCreate;
 import tinkers_create.block.casing.MaterialCasingBlockEntity;
+import tinkers_create.block.shaft.MaterialShaftBlockEntity;
 import tinkers_create.machine.IAssembledMachine;
 import tinkers_create.part.PartAssembly;
 import tinkers_create.registry.TCBlockEntities;
@@ -32,20 +33,27 @@ public final class TCClientSetup {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> SimpleBlockEntityVisualizer.builder(TCBlockEntities.ASSEMBLED_PRESS.get())
-                .factory(AssembledPressVisual::new)
-                .apply());
+        event.enqueueWork(() -> {
+            SimpleBlockEntityVisualizer.builder(TCBlockEntities.ASSEMBLED_PRESS.get())
+                    .factory(AssembledPressVisual::new)
+                    .apply();
+            SimpleBlockEntityVisualizer.builder(TCBlockEntities.MATERIAL_SHAFT.get())
+                    .factory(MaterialShaftVisual::new)
+                    .apply();
+        });
     }
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(TCBlockEntities.ASSEMBLED_PRESS.get(), AssembledPressRenderer::new);
+        event.registerBlockEntityRenderer(TCBlockEntities.MATERIAL_SHAFT.get(), MaterialShaftRenderer::new);
     }
 
     @SubscribeEvent
     public static void blockColors(RegisterColorHandlersEvent.Block event) {
         event.register(TCClientSetup::pressBlockColor, TCBlocks.ASSEMBLED_PRESS.get());
         event.register(TCClientSetup::casingBlockColor, TCBlocks.MATERIAL_CASING.get());
+        event.register(TCClientSetup::shaftBlockColor, TCBlocks.MATERIAL_SHAFT.get());
     }
 
     @SubscribeEvent
@@ -53,6 +61,7 @@ public final class TCClientSetup {
         // パーツアイテムは tconstruct:material モデルローダーが素材別テクスチャ/色を担当する
         event.register(TCClientSetup::pressItemColor, TCItems.ASSEMBLED_PRESS_ITEM.get());
         event.register(TCClientSetup::casingItemColor, TCItems.MATERIAL_CASING.get());
+        event.register(TCClientSetup::shaftItemColor, TCItems.MATERIAL_SHAFT.get());
     }
 
     // ブロック: tintindex 0=ケーシング, 1=バインド
@@ -93,6 +102,24 @@ public final class TCClientSetup {
     }
 
     private static int casingItemColor(ItemStack stack, int tintIndex) {
+        if (tintIndex != 0) {
+            return WHITE;
+        }
+        MaterialVariantId mat = IMaterialItem.getMaterialFromStack(stack);
+        return MaterialId.UNKNOWN.equals(mat) ? WHITE : TCMaterialColors.get(mat.getId());
+    }
+
+    private static int shaftBlockColor(BlockState state, @Nullable BlockAndTintGetter level,
+                                        @Nullable BlockPos pos, int tintIndex) {
+        if (tintIndex != 0 || level == null || pos == null
+                || !(level.getBlockEntity(pos) instanceof MaterialShaftBlockEntity be)) {
+            return WHITE;
+        }
+        MaterialVariantId mat = be.getMaterial();
+        return MaterialId.UNKNOWN.equals(mat) ? WHITE : TCMaterialColors.get(mat.getId());
+    }
+
+    private static int shaftItemColor(ItemStack stack, int tintIndex) {
         if (tintIndex != 0) {
             return WHITE;
         }

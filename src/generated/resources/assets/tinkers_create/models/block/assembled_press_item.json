@@ -1,0 +1,339 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#casing",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#casing",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#casing",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#top",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#side",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bottom",
+          "tintindex": 1
+        },
+        "north": {
+          "texture": "#casing",
+          "tintindex": 1
+        },
+        "south": {
+          "texture": "#casing",
+          "tintindex": 1
+        }
+      },
+      "from": [
+        2,
+        4,
+        1
+      ],
+      "to": [
+        14,
+        14,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#casing_top",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#casing_top",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#casing_top",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#side",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        2,
+        0
+      ],
+      "to": [
+        2,
+        14,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#casing_top",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#casing_top",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#casing_top",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#side",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        14,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#head",
+          "uv": [
+            0.0,
+            4.0,
+            10.0,
+            14.0
+          ],
+          "tintindex": 2
+        },
+        "east": {
+          "texture": "#head",
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            4.0
+          ],
+          "tintindex": 2
+        },
+        "north": {
+          "texture": "#head",
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            4.0
+          ],
+          "tintindex": 2
+        },
+        "south": {
+          "texture": "#head",
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            4.0
+          ],
+          "tintindex": 2
+        },
+        "up": {
+          "texture": "#head",
+          "uv": [
+            0.0,
+            4.0,
+            10.0,
+            14.0
+          ],
+          "tintindex": 2
+        },
+        "west": {
+          "texture": "#head",
+          "uv": [
+            0.0,
+            0.0,
+            10.0,
+            4.0
+          ],
+          "tintindex": 2
+        }
+      },
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        4,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#pole",
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            16.0
+          ],
+          "tintindex": 1
+        },
+        "north": {
+          "texture": "#pole",
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            16.0
+          ],
+          "tintindex": 1
+        },
+        "south": {
+          "texture": "#pole",
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            16.0
+          ],
+          "tintindex": 1
+        },
+        "west": {
+          "texture": "#pole",
+          "uv": [
+            6.0,
+            6.0,
+            10.0,
+            16.0
+          ],
+          "tintindex": 1
+        }
+      },
+      "from": [
+        6,
+        4,
+        6
+      ],
+      "to": [
+        10,
+        14,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#pole",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            13.0
+          ],
+          "tintindex": 1
+        },
+        "north": {
+          "texture": "#pole",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            13.0
+          ],
+          "tintindex": 1
+        },
+        "south": {
+          "texture": "#pole",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            13.0
+          ],
+          "tintindex": 1
+        },
+        "up": {
+          "texture": "#pole",
+          "uv": [
+            11.0,
+            0.0,
+            15.0,
+            4.0
+          ],
+          "tintindex": 1
+        },
+        "west": {
+          "texture": "#pole",
+          "uv": [
+            6.0,
+            0.0,
+            10.0,
+            13.0
+          ],
+          "tintindex": 1
+        }
+      },
+      "from": [
+        6,
+        14,
+        6
+      ],
+      "to": [
+        10,
+        27,
+        10
+      ]
+    }
+  ],
+  "textures": {
+    "bottom": "tinkers_create:block/assembled_press_bottom",
+    "casing": "tinkers_create:block/assembled_press_casing",
+    "casing_top": "tinkers_create:block/assembled_press_casing_top",
+    "particle": "tinkers_create:block/assembled_press_side",
+    "side": "tinkers_create:block/assembled_press_side",
+    "top": "tinkers_create:block/assembled_press_top",
+    "head": "tinkers_create:block/assembled_press_head",
+    "pole": "tinkers_create:block/assembled_press_pole"
+  }
+}

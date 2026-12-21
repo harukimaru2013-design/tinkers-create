@@ -3,6 +3,7 @@ package tinkers_create.registry;
 import tinkers_create.TinkersCreate;
 import tinkers_create.block.casing.MaterialCasingBlock;
 import tinkers_create.block.press.AssembledPressBlock;
+import tinkers_create.block.shaft.MaterialShaftBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -30,6 +31,15 @@ public final class TCBlocks {
                     .mapColor(MapColor.WOOD)
                     .strength(1.5f)
                     .sound(SoundType.WOOD))
+    );
+
+    public static final RegistryObject<MaterialShaftBlock> MATERIAL_SHAFT = BLOCKS.register(
+            "material_shaft",
+            () -> new MaterialShaftBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(1.5f)
+                    .sound(SoundType.METAL)
+                    .noOcclusion())
     );
 
     private TCBlocks() {}

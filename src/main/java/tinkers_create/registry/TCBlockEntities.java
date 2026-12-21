@@ -3,6 +3,7 @@ package tinkers_create.registry;
 import tinkers_create.TinkersCreate;
 import tinkers_create.block.casing.MaterialCasingBlockEntity;
 import tinkers_create.block.press.AssembledPressBlockEntity;
+import tinkers_create.block.shaft.MaterialShaftBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -28,6 +29,14 @@ public final class TCBlockEntities {
                     () -> BlockEntityType.Builder.of(
                             MaterialCasingBlockEntity::new,
                             TCBlocks.MATERIAL_CASING.get()
+                    ).build(null));
+
+    public static final RegistryObject<BlockEntityType<MaterialShaftBlockEntity>> MATERIAL_SHAFT =
+            BLOCK_ENTITIES.register("material_shaft",
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new MaterialShaftBlockEntity(
+                                    TCBlockEntities.MATERIAL_SHAFT.get(), pos, state),
+                            TCBlocks.MATERIAL_SHAFT.get()
                     ).build(null));
 
     private TCBlockEntities() {}

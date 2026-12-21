@@ -62,8 +62,6 @@ public final class TCDataGen {
             // パーツ3種(frame_part, press_head_part, drivetrain_part)は tconstruct:material ローダーを手書き管理
             flat(TCItems.FRAME_GOLD_CAST);
             flat(TCItems.FRAME_SAND_CAST);
-            flat(TCItems.CORE_GOLD_CAST);
-            flat(TCItems.CORE_SAND_CAST);
             flat(TCItems.DRIVETRAIN_GOLD_CAST);
             flat(TCItems.DRIVETRAIN_SAND_CAST);
         }
@@ -96,8 +94,50 @@ public final class TCDataGen {
             });
 
             // ---- アイテム: 3Dモデル(tintindex 0=ケーシング, 1=中央・ポール, 2=ヘッド) ----
+            BlockModelBuilder pressItem = models().getBuilder("assembled_press_item").parent(blockParent());
+            textures(pressItem);
+            pressItem.texture("head", modLoc("block/assembled_press_head"));
+            pressItem.texture("pole", modLoc("block/assembled_press_pole"));
+            casing(pressItem);
+            addHeadElements(pressItem, 2);
+            addPoleElements(pressItem, 1);
+
             itemModels().getBuilder("assembled_mechanical_press")
-                    .parent(new ModelFile.UncheckedModelFile(modLoc("block/assembled_press_item")));
+                    .parent(pressItem);
+
+            // ---- 素材ケーシング(tintindex 0=素材色) ----
+            BlockModelBuilder materialCasing = models().getBuilder("material_casing").parent(blockParent());
+            materialCasing.texture("all", modLoc("block/material_casing"));
+            materialCasing.texture("particle", modLoc("block/material_casing"));
+            var casingBox = materialCasing.element().from(0, 0, 0).to(16, 16, 16);
+            for (Direction d : Direction.values()) {
+                face(casingBox, d, "#all", 0, 0, 0, 16, 16);
+            }
+            casingBox.end();
+            simpleBlock(TCBlocks.MATERIAL_CASING.get(), materialCasing);
+            simpleBlockItem(TCBlocks.MATERIAL_CASING.get(), materialCasing);
+
+            // ---- 素材シャフト(Createのshaftモデルと同形状、tintindex 0=素材色) ----
+            BlockModelBuilder materialShaft = models().getBuilder("material_shaft").parent(blockParent());
+            materialShaft.texture("axis", modLoc("block/material_shaft_axis"));
+            materialShaft.texture("axis_top", modLoc("block/material_shaft_axis_top"));
+            materialShaft.texture("particle", modLoc("block/material_shaft_axis"));
+            var shaftBox = materialShaft.element().from(6, 0, 6).to(10, 16, 10);
+            for (Direction d : HORIZONTAL) {
+                face(shaftBox, d, "#axis", 0, 6, 0, 10, 16);
+            }
+            face(shaftBox, Direction.UP, "#axis_top", 0, 6, 6, 10, 10);
+            face(shaftBox, Direction.DOWN, "#axis_top", 0, 6, 6, 10, 10);
+            shaftBox.end();
+            getVariantBuilder(TCBlocks.MATERIAL_SHAFT.get()).forAllStates(state -> {
+                Direction.Axis axis = state.getValue(net.minecraft.world.level.block.RotatedPillarBlock.AXIS);
+                return switch (axis) {
+                    case Y -> ConfiguredModel.builder().modelFile(materialShaft).build();
+                    case Z -> ConfiguredModel.builder().modelFile(materialShaft).rotationX(90).build();
+                    case X -> ConfiguredModel.builder().modelFile(materialShaft).rotationX(90).rotationY(90).build();
+                };
+            });
+            simpleBlockItem(TCBlocks.MATERIAL_SHAFT.get(), materialShaft);
 
             // ---- ゲーム内で動くヘッドとポール(Flywheel/レンダラー用。tintindexなし) ----
             registerHead();
@@ -164,12 +204,16 @@ public final class TCDataGen {
             BlockModelBuilder head = models().getBuilder("assembled_press_head");
             head.texture("head", modLoc("block/assembled_press_head"));
             head.texture("particle", modLoc("block/assembled_press_head"));
-            var box = head.element().from(3, 0, 3).to(13, 4, 13);
+            addHeadElements(head, -1);
+        }
+
+        private void addHeadElements(ModelBuilder<?> m, int tint) {
+            var box = m.element().from(3, 0, 3).to(13, 4, 13);
             for (Direction d : HORIZONTAL) {
-                face(box, d, "#head", -1, 0, 0, 10, 4);
+                face(box, d, "#head", tint, 0, 0, 10, 4);
             }
-            face(box, Direction.UP, "#head", -1, 0, 4, 10, 14);
-            face(box, Direction.DOWN, "#head", -1, 0, 4, 10, 14);
+            face(box, Direction.UP, "#head", tint, 0, 4, 10, 14);
+            face(box, Direction.DOWN, "#head", tint, 0, 4, 10, 14);
             box.end();
         }
 
@@ -181,18 +225,21 @@ public final class TCDataGen {
             BlockModelBuilder pole = models().getBuilder("assembled_press_pole");
             pole.texture("pole", modLoc("block/assembled_press_pole"));
             pole.texture("particle", modLoc("block/assembled_press_pole"));
+            addPoleElements(pole, -1);
+        }
 
-            var low = pole.element().from(6, 4, 6).to(10, 14, 10);
+        private void addPoleElements(ModelBuilder<?> m, int tint) {
+            var low = m.element().from(6, 4, 6).to(10, 14, 10);
             for (Direction d : HORIZONTAL) {
-                face(low, d, "#pole", -1, 6, 6, 10, 16);
+                face(low, d, "#pole", tint, 6, 6, 10, 16);
             }
             low.end();
 
-            var high = pole.element().from(6, 14, 6).to(10, 27, 10);
+            var high = m.element().from(6, 14, 6).to(10, 27, 10);
             for (Direction d : HORIZONTAL) {
-                face(high, d, "#pole", -1, 6, 0, 10, 13);
+                face(high, d, "#pole", tint, 6, 0, 10, 13);
             }
-            face(high, Direction.UP, "#pole", -1, 11, 0, 15, 4);
+            face(high, Direction.UP, "#pole", tint, 11, 0, 15, 4);
             high.end();
         }
 
@@ -225,18 +272,22 @@ public final class TCDataGen {
                     ? "鋳造盤で樹皮を剥いた原木に溶融金属を注いで作成"
                     : "Cast molten metal onto a stripped log in a Casting Basin");
 
+            add("block.tinkers_create.material_shaft", ja ? "素材シャフト" : "Material Shaft");
+            add("block.tinkers_create.material_shaft.named", ja ? "%sのシャフト" : "%s Shaft");
+            add("tooltip.tinkers_create.material_shaft.desc", ja
+                    ? "鋳造盤でシャフトに溶融金属を注いで作成（Createのシャフトとして使用可能）"
+                    : "Cast molten metal onto a Shaft in a Casting Basin (Usable as a Create Shaft)");
+
             add("item.tinkers_create.frame_part", ja ? "ケーシング" : "Casing");
-            add("item.tinkers_create.press_head_part", ja ? "プレスプレート" : "Press Plate");
             add("item.tinkers_create.drivetrain_part", ja ? "シャフト" : "Shaft");
             add("item.tinkers_create.frame_part_gold_cast", ja ? "金のケーシング型" : "Gold Casing Cast");
             add("item.tinkers_create.frame_part_sand_cast", ja ? "砂のケーシング型" : "Sand Casing Cast");
-            add("item.tinkers_create.press_head_part_gold_cast", ja ? "金のプレスプレート型" : "Gold Press Plate Cast");
-            add("item.tinkers_create.press_head_part_sand_cast", ja ? "砂のプレスプレート型" : "Sand Press Plate Cast");
             add("item.tinkers_create.drivetrain_part_gold_cast", ja ? "金のシャフト型" : "Gold Shaft Cast");
             add("item.tinkers_create.drivetrain_part_sand_cast", ja ? "砂のシャフト型" : "Sand Shaft Cast");
 
             // パーツの役割(ツールチップ)
             add("tooltip.tinkers_create.role.frame", ja ? "ケーシング (全ステータス倍率に影響)" : "Casing (Multiplies overall stats)");
+            add("tooltip.tinkers_create.slot.core_block", ja ? "金属ブロック (加工速度・幸運に影響)" : "Metal Block (Sets processing speed & traits)");
             add("tooltip.tinkers_create.role.core", ja ? "プレスプレート (加工速度の基準に影響)" : "Press Plate (Sets base processing speed)");
             add("tooltip.tinkers_create.role.drivetrain", ja ? "シャフト (消費応力・特殊効果に影響)" : "Shaft (Impacts stress cost & traits)");
 

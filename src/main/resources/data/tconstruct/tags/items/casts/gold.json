@@ -1,8 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "tinkers_create:frame_part_gold_cast",
-    "tinkers_create:press_head_part_gold_cast",
-    "tinkers_create:drivetrain_part_gold_cast"
-  ]
-}

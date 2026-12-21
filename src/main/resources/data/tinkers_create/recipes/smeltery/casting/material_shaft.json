@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:basin_casting_material",
+  "cast": {
+    "item": "create:shaft"
+  },
+  "cast_consumed": true,
+  "item_cost": 3,
+  "result": "tinkers_create:material_shaft"
+}

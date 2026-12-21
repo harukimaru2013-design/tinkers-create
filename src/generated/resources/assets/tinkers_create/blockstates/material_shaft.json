@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "tinkers_create:block/material_shaft",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "tinkers_create:block/material_shaft"
+    },
+    "axis=z": {
+      "model": "tinkers_create:block/material_shaft",
+      "x": 90
+    }
+  }
+}

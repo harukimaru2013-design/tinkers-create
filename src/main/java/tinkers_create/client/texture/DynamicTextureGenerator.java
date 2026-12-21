@@ -39,12 +39,13 @@ public final class DynamicTextureGenerator {
             "block/assembled_press_pole", "block/mechanical_press_pole.png",
             "block/assembled_press_side", "block/mechanical_press_side.png",
             "block/assembled_press_top", "block/mechanical_press_top.png",
-            "block/material_casing", "block/brass_casing.png"
+            "block/material_casing", "block/brass_casing.png",
+            "block/material_shaft_axis", "block/axis.png",
+            "block/material_shaft_axis_top", "block/axis_top.png"
     );
 
     private static final List<String> CAST_PARTS = List.of(
             "item/frame_part",
-            "item/press_head_part",
             "item/drivetrain_part"
     );
 
@@ -62,9 +63,10 @@ public final class DynamicTextureGenerator {
             "block/assembled_press_side",
             "block/assembled_press_top",
             "block/material_casing",
+            "block/material_shaft_axis",
+            "block/material_shaft_axis_top",
             "item/assembled_mechanical_press",
             "item/frame_part",
-            "item/press_head_part",
             "item/drivetrain_part"
     );
 

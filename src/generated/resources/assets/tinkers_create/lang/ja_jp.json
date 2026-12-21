@@ -8,9 +8,6 @@
   "item.tinkers_create.frame_part": "ケーシング",
   "item.tinkers_create.frame_part_gold_cast": "金のケーシング型",
   "item.tinkers_create.frame_part_sand_cast": "砂のケーシング型",
-  "item.tinkers_create.press_head_part": "プレスプレート",
-  "item.tinkers_create.press_head_part_gold_cast": "金のプレスプレート型",
-  "item.tinkers_create.press_head_part_sand_cast": "砂のプレスプレート型",
   "itemGroup.tinkers_create": "Tinkers' Create",
   "material.create.andesite_alloy": "アンデサイト合金",
   "material.create.brass": "真鍮",
@@ -42,5 +39,9 @@
   "tooltip.tinkers_create.press.unassembled": "未組み立て (デフォルト性能: 鉄)",
   "tooltip.tinkers_create.role.core": "プレスプレート (加工速度の基準に影響)",
   "tooltip.tinkers_create.role.drivetrain": "シャフト (消費応力・特殊効果に影響)",
-  "tooltip.tinkers_create.role.frame": "ケーシング (全ステータス倍率に影響)"
+  "tooltip.tinkers_create.role.frame": "ケーシング (全ステータス倍率に影響)",
+  "tooltip.tinkers_create.slot.core_block": "金属ブロック (加工速度・幸運に影響)",
+  "block.tinkers_create.material_shaft": "素材シャフト",
+  "block.tinkers_create.material_shaft.named": "%sのシャフト",
+  "tooltip.tinkers_create.material_shaft.desc": "鋳造盤でシャフトに溶融金属を注いで作成（Createのシャフトとして使用可能）"
 }

@@ -1293,5 +1293,47 @@
     },
     "done": true
   },
+  "minecraft:recipes/misc/iron_ingot_from_iron_block": {
+    "criteria": {
+      "has_iron_block": "2026-12-18 10:10:45 +0900"
+    },
+    "done": true
+  },
+  "minecraft:recipes/decorations/anvil": {
+    "criteria": {
+      "has_iron_block": "2026-12-18 10:10:45 +0900"
+    },
+    "done": true
+  },
+  "tconstruct:recipes/decorations/tables/tinkers_anvil": {
+    "criteria": {
+      "has_item": "2026-12-18 10:11:46 +0900"
+    },
+    "done": true
+  },
+  "tconstruct:recipes/decorations/tables/scorched_forge": {
+    "criteria": {
+      "has_item": "2026-12-18 10:11:46 +0900"
+    },
+    "done": true
+  },
+  "tconstruct:recipes/decorations/tables/scorched_anvil": {
+    "criteria": {
+      "has_item": "2026-12-18 10:11:46 +0900"
+    },
+    "done": true
+  },
+  "tconstruct:recipes/decorations/tables/tinkers_forge": {
+    "criteria": {
+      "has_item": "2026-12-18 10:11:46 +0900"
+    },
+    "done": true
+  },
+  "tconstruct:recipes/misc/common/materials/manyullyn_ingot_from_block": {
+    "criteria": {
+      "has_item": "2026-12-18 10:11:46 +0900"
+    },
+    "done": true
+  },
   "DataVersion": 3465
 }

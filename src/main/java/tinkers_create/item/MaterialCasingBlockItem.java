@@ -10,6 +10,9 @@ import net.minecraft.world.level.block.Block;
 import slimeknights.tconstruct.library.materials.definition.MaterialId;
 import slimeknights.tconstruct.library.materials.definition.MaterialVariantId;
 import slimeknights.tconstruct.library.tools.part.IMaterialItem;
+import tinkers_create.machine.MachineTooltips;
+import tinkers_create.part.PartMaterials;
+import tinkers_create.part.PartType;
 
 import javax.annotation.Nullable;
 import java.util.List;
@@ -59,5 +62,11 @@ public class MaterialCasingBlockItem extends BlockItem implements IMaterialItem 
         super.appendHoverText(stack, level, tooltip, flag);
         tooltip.add(Component.translatable("tooltip.tinkers_create.material_casing.desc")
                 .withStyle(ChatFormatting.GRAY));
+        MaterialVariantId mat = getMaterial(stack);
+        if (!MaterialId.UNKNOWN.equals(mat)) {
+            tooltip.add(Component.translatable("tooltip.tinkers_create.role.frame")
+                    .withStyle(ChatFormatting.DARK_AQUA));
+            MachineTooltips.addPartStat(tooltip, PartType.FRAME, PartMaterials.getOrDefault(mat.getId()));
+        }
     }
 }
