@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tinkers_create:block/assembled_saw_blade_infinity_static"
+  }
+}

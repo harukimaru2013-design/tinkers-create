@@ -2,6 +2,11 @@ package tinkers_create.machine;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import slimeknights.tconstruct.library.materials.MaterialRegistry;
+import slimeknights.tconstruct.library.materials.definition.MaterialId;
+import slimeknights.tconstruct.library.modifiers.ModifierEntry;
+import slimeknights.tconstruct.library.modifiers.util.ModifierTooltip;
+import slimeknights.tconstruct.tools.stats.HeadMaterialStats;
 import tinkers_create.part.PartAssembly;
 import tinkers_create.part.PartMaterial;
 import tinkers_create.part.PartMaterials;
@@ -10,13 +15,8 @@ import tinkers_create.part.PartType;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * ツールチップの組み立て。アイテム(ホバー)・ゴーグルで見るブロックの両方から使う。
- * 機械が増えても使えるよう、機械ごとの基準値(Createのインパクト, SU/RPM)を引数で受け取る。
- */
 public final class MachineTooltips {
 
-    /** パーツ単体のツールチップ: 素材の数値と、それが機械の性能にどう効くか */
     public static void addPartStat(List<Component> out, PartType type, PartMaterial mat) {
         switch (type) {
             case FRAME -> out.add(Component.translatable("tooltip.tinkers_create.part.frame_stat",
@@ -30,24 +30,12 @@ public final class MachineTooltips {
                             .withStyle(ChatFormatting.GOLD));
                 }
             }
-            case DRIVETRAIN -> {
-                out.add(Component.translatable("tooltip.tinkers_create.part.drivetrain_stress",
-                        f("%.2fx", PartAssembly.drivetrainStressFactorOf(mat)))
-                        .withStyle(ChatFormatting.YELLOW));
-            }
+            case DRIVETRAIN -> out.add(Component.translatable("tooltip.tinkers_create.part.drivetrain_stress",
+                    f("%.2fx", PartAssembly.drivetrainStressFactorOf(mat)))
+                    .withStyle(ChatFormatting.YELLOW));
         }
     }
 
-    /**
-     * 組み立て済み機械のツールチップ: 構成パーツと性能値。
-     * 消費応力は Createの表記に合わせて「SU/RPM」で出し、16 RPM のときの合計も添える
-     * (実際の消費 = インパクト × |RPM|)。
-     */
-    public static void addAssemblyInfo(List<Component> out, PartAssembly parts, float baseImpact) {
-        addAssemblyInfo(out, parts, baseImpact, 1.0f);
-    }
-
-    /** TiCのステータス補正を含む表示。modifierは採掘速度/stat由来の処理速度に反映する。 */
     public static void addAssemblyInfo(List<Component> out, PartAssembly parts, float baseImpact, float modifierSpeedMultiplier) {
         out.add(Component.translatable("tooltip.tinkers_create.press.parts_header").withStyle(ChatFormatting.GRAY));
         out.add(Component.translatable("tooltip.tinkers_create.press.part_frame",
@@ -69,13 +57,98 @@ public final class MachineTooltips {
         float perRpm = parts.stressPerRpm(baseImpact);
         out.add(Component.translatable("tooltip.tinkers_create.press.stress",
                 f("%.1f", perRpm), f("%.0f", perRpm * MachineTypes.REFERENCE_RPM),
-                f("%.2f", parts.drivetrainStressFactor()), f("%.2f", parts.frameStatMultiplier()))
+                f("%.2f", parts.drivetrainStressFactor()), f("%.2f", parts.frameStressFactor()))
                 .withStyle(ChatFormatting.YELLOW));
 
         if (parts.fortuneLevel() > 0) {
             out.add(Component.translatable("tooltip.tinkers_create.press.fortune", parts.fortuneLevel())
                     .withStyle(ChatFormatting.GOLD));
         }
+    }
+
+    public static void addAssemblyStats(List<Component> out, PartAssembly parts,
+                                        TinkersModifierHelper.PressModifierStats modStats) {
+        out.add(Component.translatable("tooltip.tinkers_create.press.parts_header").withStyle(ChatFormatting.GRAY));
+        out.add(Component.translatable("tooltip.tinkers_create.press.part_frame",
+                parts.frame().material().displayName()).withStyle(ChatFormatting.DARK_GRAY));
+        out.add(Component.translatable("tooltip.tinkers_create.press.part_core",
+                parts.core().material().displayName()).withStyle(ChatFormatting.DARK_GRAY));
+        out.add(Component.translatable("tooltip.tinkers_create.press.part_drivetrain",
+                parts.drivetrain().material().displayName()).withStyle(ChatFormatting.DARK_GRAY));
+
+        float suMultiplier = parts.stressFactor() * modStats.stressImpactMultiplier();
+        float rpmMultiplier = parts.speedPerRpm() * modStats.miningSpeedMultiplier();
+        out.add(Component.translatable("tooltip.tinkers_create.stats.su_multiplier", f("%.2f", suMultiplier))
+                .withStyle(ChatFormatting.YELLOW));
+        out.add(Component.translatable("tooltip.tinkers_create.stats.rpm_multiplier", f("%.2f", rpmMultiplier))
+                .withStyle(ChatFormatting.AQUA));
+
+        if (parts.fortuneLevel() > 0) {
+            out.add(Component.translatable("tooltip.tinkers_create.press.fortune", parts.fortuneLevel())
+                    .withStyle(ChatFormatting.GOLD));
+        }
+    }
+
+    public static void addPartShiftStats(List<Component> out, PartMaterial mat, PartType... roles) {
+        boolean frame = false;
+        boolean core = false;
+        boolean drivetrain = false;
+        for (PartType role : roles) {
+            switch (role) {
+                case FRAME -> frame = true;
+                case CORE -> core = true;
+                case DRIVETRAIN -> drivetrain = true;
+            }
+        }
+        if (frame) {
+            float mult = PartAssembly.durabilityFactorOf(mat);
+            out.add(Component.translatable("tooltip.tinkers_create.stats.su_multiplier", f("%.2f", mult))
+                    .withStyle(ChatFormatting.YELLOW));
+            out.add(Component.translatable("tooltip.tinkers_create.stats.rpm_multiplier", f("%.2f", mult))
+                    .withStyle(ChatFormatting.AQUA));
+        }
+        if (drivetrain) {
+            float suMult = PartAssembly.drivetrainStressFactorOf(mat);
+            out.add(Component.translatable("tooltip.tinkers_create.stats.su_multiplier", f("%.2f", suMult))
+                    .withStyle(ChatFormatting.YELLOW));
+        }
+        if (core) {
+            float rpmMult = mat.miningSpeed() / PartMaterials.REF_MINING_SPEED;
+            out.add(Component.translatable("tooltip.tinkers_create.stats.rpm_multiplier", f("%.2f", rpmMult))
+                    .withStyle(ChatFormatting.AQUA));
+        }
+    }
+
+    public static boolean addPartMaterialTraits(List<Component> out, MaterialId materialId, boolean showDescription) {
+        if (!MaterialRegistry.isFullyLoaded()) {
+            return false;
+        }
+        List<ModifierEntry> traits;
+        try {
+            traits = MaterialRegistry.getInstance().getTraits(materialId, HeadMaterialStats.ID);
+        } catch (Exception e) {
+            return false;
+        }
+        boolean added = false;
+        for (ModifierEntry entry : traits) {
+            if (!entry.isBound() || !entry.getModifier().shouldDisplay(ModifierTooltip.TOOL_PART)) {
+                continue;
+            }
+            out.add(entry.getDisplayName());
+            added = true;
+            if (showDescription) {
+                String tcDesc = TraitDescriptions.get(entry.getId());
+                if (!tcDesc.isEmpty()) {
+                    out.add(Component.literal("  " + tcDesc).withStyle(ChatFormatting.GRAY));
+                } else {
+                    List<Component> desc = entry.getModifier().getDescriptionList(entry.getLevel());
+                    for (int i = 1; i < desc.size(); i++) {
+                        out.add(desc.get(i));
+                    }
+                }
+            }
+        }
+        return added;
     }
 
     private static String f(String format, double value) {

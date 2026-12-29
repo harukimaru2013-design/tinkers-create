@@ -15,9 +15,6 @@ import slimeknights.tconstruct.library.tools.part.IMaterialItem;
 
 import javax.annotation.Nullable;
 
-/**
- * 樹皮を剥いた原木に溶融金属を注いで作る、素材別ケーシングブロック。
- */
 public class MaterialCasingBlock extends Block implements EntityBlock {
 
     public MaterialCasingBlock(Properties properties) {

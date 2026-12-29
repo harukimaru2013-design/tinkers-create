@@ -16,12 +16,6 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.stream.Stream;
 
-/**
- * 素材ID → パレット。
- *  1. TConstruct のjar内 assets/tconstruct/tinkering/materials/*.json の
- *     generator.transformer(recolor_sprite + grey_to_color)のパレットを読む
- *  2. TiCにないCreate素材などは、基準色から作る
- */
 public final class MaterialPalettes {
 
     private static final String RECOLOR = "tconstruct:recolor_sprite";
@@ -30,7 +24,6 @@ public final class MaterialPalettes {
     public static Map<ResourceLocation, GreyToColorPalette> all() {
         Map<ResourceLocation, GreyToColorPalette> result = new LinkedHashMap<>();
         readTinkers(result);
-        // TiCに無い素材(必要に応じて追加する)
         result.put(ResourceLocation.fromNamespaceAndPath("create", "brass"), GreyToColorPalette.fromBaseColor(0xD9A441));
         result.put(ResourceLocation.fromNamespaceAndPath("create", "andesite_alloy"), GreyToColorPalette.fromBaseColor(0x8E8E88));
         return result;
@@ -63,7 +56,6 @@ public final class MaterialPalettes {
         }
     }
 
-    /** grey_to_color のパレットだけを対象にする。それ以外の変換方式(スプライト参照など)は null。 */
     private static GreyToColorPalette parse(JsonElement json) {
         if (!json.isJsonObject()) return null;
         JsonObject gen = json.getAsJsonObject().getAsJsonObject("generator");

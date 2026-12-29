@@ -3,9 +3,6 @@ package tinkers_create.part;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 
-/**
- * 「種別 + 素材」の組み合わせ1つ分。アイテムNBT・ブロックエンティティNBT双方で使う。
- */
 public record MachinePart(PartType type, ResourceLocation materialId) {
 
     private static final String KEY_TYPE = "Type";

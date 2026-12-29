@@ -1,0 +1,36 @@
+{
+  "icon": {
+    "item": "tinkers_create:assembled_millstone"
+  },
+  "input_slots": [
+    {
+      "filter": {
+        "item": "tinkers_create:material_casing"
+      },
+      "icon": "tinkers_create:casing",
+      "translation_key": "block.tinkers_create.material_casing",
+      "x": 15,
+      "y": 42
+    },
+    {
+      "filter": {
+        "tag": "tinkers_create:press_core_blocks"
+      },
+      "icon": "tinkers_create:press_plate",
+      "translation_key": "tooltip.tinkers_create.slot.core_block",
+      "x": 33,
+      "y": 22
+    },
+    {
+      "filter": {
+        "item": "tinkers_create:material_gear"
+      },
+      "icon": "tinkers_create:shaft",
+      "translation_key": "item.tinkers_create.material_gear",
+      "x": 51,
+      "y": 42
+    }
+  ],
+  "sortIndex": 102,
+  "translation_key": "block.tinkers_create.assembled_millstone"
+}

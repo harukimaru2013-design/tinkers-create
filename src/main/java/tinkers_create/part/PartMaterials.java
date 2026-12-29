@@ -6,13 +6,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * 素材の解決順: ①手動テーブル → ②TConstructの実データ(キャッシュ付き) → ③鉄にフォールバック。
- * TiCに無いCreate素材だけ手動で書き、TiCの素材(cobalt, manyullyn, ...)は自動で拾う。
- */
 public final class PartMaterials {
 
-    /** 基準値(TConstructの鉄の実データ: durability 250 / mining_speed 6.0) */
     public static final int REF_DURABILITY = 250;
     public static final float REF_MINING_SPEED = 6.0f;
 
@@ -22,7 +17,6 @@ public final class PartMaterials {
     public static final PartMaterial IRON = manual(new PartMaterial(
             rl("tconstruct", "iron"), REF_DURABILITY, REF_MINING_SPEED, 0));
 
-    /** TiCに無いCreate素材(概算値。バランス調整はここで行う) */
     public static final PartMaterial BRASS = manual(new PartMaterial(
             rl("create", "brass"), 300, 6.5f, 0));
 
@@ -55,11 +49,6 @@ public final class PartMaterials {
         TIC_CACHE.clear();
     }
 
-    /**
-     * TiCの素材から作る。ヘッド用ステータス(耐久値・採掘速度)が無い素材でも、シャフト/ポールとして使えるよう、
-     * 数値は鉄の値で埋める。幸運系トレイトはCOREのヘッド用ステータスから別途参照する。
-     * TiCのMaterialRegistryが完全にロードされる前はキャッシュしないようOptional.empty()を返す。
-     */
     private static Optional<PartMaterial> fromTinkers(ResourceLocation id) {
         if (!TicMaterialBridge.isTinkersLoaded()) {
             return Optional.empty();

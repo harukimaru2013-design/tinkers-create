@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:casting_basin",
+  "cast": {
+    "item": "create:whisk"
+  },
+  "cast_consumed": true,
+  "fluid": {
+    "tag": "forge:molten_gold",
+    "amount": 540
+  },
+  "result": "tinkers_create:whisk_block_cast",
+  "cooling_time": 120
+}

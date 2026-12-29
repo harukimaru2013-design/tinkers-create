@@ -1,0 +1,7 @@
+{
+  "parent": "create:block/mechanical_mixer/head",
+  "textures": {
+    "6": "tinkers_create:block/assembled_mixer_head",
+    "particle": "tinkers_create:block/assembled_mixer_head"
+  }
+}

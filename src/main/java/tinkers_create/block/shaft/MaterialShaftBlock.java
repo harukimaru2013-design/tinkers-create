@@ -7,6 +7,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import slimeknights.tconstruct.library.materials.definition.MaterialId;
@@ -16,14 +17,16 @@ import tinkers_create.registry.TCBlockEntities;
 
 import javax.annotation.Nullable;
 
-/**
- * Create の Shaft を継承した素材別シャフトブロック。
- * 通常の Create シャフトとして設置・回転伝達できる。
- */
 public class MaterialShaftBlock extends ShaftBlock {
 
     public MaterialShaftBlock(Properties properties) {
         super(properties);
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public RenderShape getRenderShape(BlockState state) {
+        return RenderShape.ENTITYBLOCK_ANIMATED;
     }
 
     @Override
@@ -41,6 +44,7 @@ public class MaterialShaftBlock extends ShaftBlock {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
         ItemStack stack = super.getCloneItemStack(level, pos, state);
         if (level.getBlockEntity(pos) instanceof MaterialShaftBlockEntity be) {

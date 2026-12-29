@@ -1,0 +1,104 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:iron_block",
+    "minecraft:copper_block",
+    "minecraft:gold_block",
+    {
+      "id": "create:brass_block",
+      "required": false
+    },
+    {
+      "id": "create:andesite_alloy_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:cobalt_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:slimesteel_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:amethyst_bronze_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:rose_gold_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:pig_iron_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:queens_slime_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:manyullyn_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:hepatizon_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:cinderslime_block",
+      "required": false
+    },
+    {
+      "id": "tconstruct:knightmetal_block",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/steel",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/bronze",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/silver",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/lead",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/osmium",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/invar",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/constantan",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/electrum",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/aluminum",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/pewter",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/nicrosil",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/zinc",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Durability",
+  "text": [
+    {
+      "text": "Assembled machines consume durability based on how many items they process.",
+      "bold": true
+    },
+    {
+      "text": "- Consumption: each processing cycle consumes durability proportional to the number of items handled.",
+      "paragraph": true
+    },
+    {
+      "text": "- Broken: at 0 durability the machine stops operating until repaired (the block itself is not destroyed).",
+      "paragraph": true
+    },
+    {
+      "text": "- Repair: right-click the machine with a Tinkers' Construct Repair Kit to restore durability.",
+      "paragraph": true
+    },
+    {
+      "text": "- Unbreakable: machines with the Unbreakable trait never consume durability.",
+      "paragraph": true
+    }
+  ]
+}

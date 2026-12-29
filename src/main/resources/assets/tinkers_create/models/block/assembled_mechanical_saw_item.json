@@ -1,0 +1,401 @@
+{
+  "parent": "create:block/block",
+  "textures": {
+    "slit": "create:block/mechanical_saw_top_no_slot",
+    "stonecutter_saw": "create:block/static_saw",
+    "particle": "tinkers_create:block/assembled_press_casing_top",
+    "gearbox_top": "tinkers_create:block/assembled_press_casing_top",
+    "encased_belt": "create:block/encased_chain_drive",
+    "gearbox": "tinkers_create:block/assembled_press_casing",
+    "andesite_casing_short": "tinkers_create:block/assembled_deployer_casing_short"
+  },
+  "elements": [
+    {
+      "name": "Bottom",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            14,
+            16,
+            16
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#encased_belt",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            14,
+            12,
+            16
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            4,
+            16,
+            16
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            4,
+            16,
+            16
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "Top",
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            16,
+            6
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            4,
+            4,
+            16,
+            6
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "texture": "#encased_belt",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            12,
+            6
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            4,
+            16,
+            16
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            4,
+            16,
+            16
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "BackLeft",
+      "from": [
+        0,
+        2,
+        0
+      ],
+      "to": [
+        2,
+        14,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            2,
+            16,
+            14
+          ],
+          "texture": "#gearbox_top",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            14,
+            2,
+            16,
+            14
+          ],
+          "texture": "#gearbox_top",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            2,
+            2,
+            14
+          ],
+          "texture": "#gearbox_top",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            2,
+            2,
+            14
+          ],
+          "texture": "#gearbox_top",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "Inner",
+      "from": [
+        0,
+        2,
+        2
+      ],
+      "to": [
+        16,
+        14,
+        11.025
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            2,
+            6,
+            14,
+            15
+          ],
+          "rotation": 90,
+          "texture": "#andesite_casing_short",
+          "tintindex": 1
+        },
+        "south": {
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ],
+          "texture": "#slit",
+          "tintindex": 1
+        },
+        "west": {
+          "uv": [
+            2,
+            6,
+            14,
+            15
+          ],
+          "rotation": 270,
+          "texture": "#andesite_casing_short",
+          "tintindex": 1
+        }
+      }
+    },
+    {
+      "name": "BackRight",
+      "from": [
+        14,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        2
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            2,
+            2,
+            14
+          ],
+          "texture": "#gearbox_top",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            14,
+            2,
+            16,
+            14
+          ],
+          "texture": "#gearbox_top",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            2,
+            2,
+            14
+          ],
+          "texture": "#gearbox_top",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            2,
+            2,
+            14
+          ],
+          "texture": "#gearbox_top",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "BackCenter",
+      "from": [
+        2,
+        2,
+        0.95
+      ],
+      "to": [
+        14,
+        14,
+        1.95
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#gearbox",
+          "tintindex": 1
+        }
+      }
+    },
+    {
+      "name": "Blade",
+      "from": [
+        1,
+        8,
+        11
+      ],
+      "to": [
+        15,
+        8.062,
+        18
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1,
+            9,
+            15,
+            16
+          ],
+          "rotation": 180,
+          "texture": "#stonecutter_saw",
+          "tintindex": 2
+        },
+        "down": {
+          "uv": [
+            1,
+            9,
+            15,
+            16
+          ],
+          "texture": "#stonecutter_saw",
+          "tintindex": 2
+        }
+      }
+    }
+  ],
+  "display": {
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        -1.5
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

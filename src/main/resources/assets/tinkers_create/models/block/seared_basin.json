@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/basin/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "12": "tinkers_create:block/seared_basin",
+    "particle": "tconstruct:block/smeltery/seared/bricks"
+  }
+}

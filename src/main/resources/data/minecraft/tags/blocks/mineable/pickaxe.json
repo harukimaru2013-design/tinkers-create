@@ -3,6 +3,8 @@
   "values": [
     "tinkers_create:assembled_mechanical_press",
     "tinkers_create:material_casing",
-    "tinkers_create:material_shaft"
+    "tinkers_create:material_shaft",
+    "tinkers_create:assembled_mechanical_mixer",
+    "tinkers_create:seared_blaze_burner"
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "type": "tinkers_create:machine_assembly",
+  "result": "tinkers_create:assembled_deployer",
+  "core_item": "tinkers_create:material_hand",
+  "drivetrain_item": "tinkers_create:material_shaft",
+  "extra_item": "create:electron_tube"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "tinkers_create:machine_assembly",
+  "result": "tinkers_create:assembled_mechanical_saw",
+  "core_item": "tinkers_create:material_saw",
+  "drivetrain_item": "tinkers_create:material_shaft"
+}

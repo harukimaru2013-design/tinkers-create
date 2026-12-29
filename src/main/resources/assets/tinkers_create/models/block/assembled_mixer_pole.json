@@ -1,0 +1,8 @@
+{
+  "parent": "create:block/mechanical_mixer/pole",
+  "textures": {
+    "6": "tinkers_create:block/assembled_mixer_pole_base",
+    "mechanical_press_pole": "tinkers_create:block/assembled_press_pole",
+    "particle": "tinkers_create:block/assembled_press_pole"
+  }
+}

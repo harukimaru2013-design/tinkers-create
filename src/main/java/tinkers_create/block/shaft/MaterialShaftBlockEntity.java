@@ -9,10 +9,6 @@ import slimeknights.tconstruct.library.materials.definition.MaterialId;
 import slimeknights.tconstruct.library.materials.definition.MaterialVariantId;
 import slimeknights.tconstruct.library.tools.part.IMaterialItem;
 
-/**
- * 素材ごとのシャフトブロックが保持する KineticBlockEntity。
- * Create のシャフトとして回転・応力を伝達しつつ、TiC の "Material" タグで素材IDを保存・同期する。
- */
 public class MaterialShaftBlockEntity extends KineticBlockEntity {
 
     private MaterialVariantId materialId = MaterialId.UNKNOWN;

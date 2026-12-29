@@ -6,7 +6,6 @@ import slimeknights.tconstruct.library.materials.definition.MaterialId;
 
 import java.util.Map;
 
-/** 素材ID → 表示色(RGB)。TiCの素材はTiC側の色、Create素材などは手動テーブル。 */
 public final class TCMaterialColors {
 
     private static final Map<ResourceLocation, Integer> MANUAL = Map.of(

@@ -6,9 +6,13 @@ import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelProperty;
+import org.jetbrains.annotations.NotNull;
 import slimeknights.tconstruct.library.materials.definition.MaterialId;
 import slimeknights.tconstruct.library.materials.definition.MaterialVariantId;
 import slimeknights.tconstruct.library.tools.part.IMaterialItem;
@@ -16,11 +20,11 @@ import tinkers_create.registry.TCBlockEntities;
 
 import javax.annotation.Nullable;
 
-/**
- * 素材ごとのケーシングブロックが保持する BlockEntity。
- * TiC の IMaterialItem と同じ "Material" タグで素材IDを保存・同期する。
- */
 public class MaterialCasingBlockEntity extends BlockEntity {
+
+    public static final ModelProperty<Boolean> IS_INFINITY = new ModelProperty<>();
+    private static final ResourceLocation TICEX_INFINITY =
+            ResourceLocation.fromNamespaceAndPath("ticex", "infinity");
 
     private MaterialVariantId materialId = MaterialId.UNKNOWN;
 
@@ -36,8 +40,17 @@ public class MaterialCasingBlockEntity extends BlockEntity {
         this.materialId = material != null ? material : MaterialId.UNKNOWN;
         setChanged();
         if (level != null) {
+            if (level.isClientSide()) {
+                requestModelDataUpdate();
+            }
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
         }
+    }
+
+    @Override
+    public @NotNull ModelData getModelData() {
+        boolean inf = !MaterialId.UNKNOWN.equals(materialId) && TICEX_INFINITY.equals(materialId.getId());
+        return ModelData.builder().with(IS_INFINITY, inf).build();
     }
 
     @Override
@@ -76,6 +89,7 @@ public class MaterialCasingBlockEntity extends BlockEntity {
         if (tag != null) {
             load(tag);
             if (level != null) {
+                requestModelDataUpdate();
                 level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
             }
         }

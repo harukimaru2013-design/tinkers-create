@@ -1,19 +1,19 @@
 package tinkers_create.machine;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import java.util.Collections;
+import java.util.Map;
 import tinkers_create.part.PartAssembly;
 
-/**
- * パーツから組み立てられた機械であることを表すインターフェース(TiCの IModifiable に相当)。
- * 機械の種類が増えても、設置・着色・表示の共通処理はこのインターフェースだけを見る。
- */
+import javax.annotation.Nullable;
+
 public interface IAssembledMachine {
 
     PartAssembly getParts();
 
     void setParts(PartAssembly parts);
 
-    /** 設置時に、ブロックアイテムのNBTからパーツ構成を引き継ぐ。 */
     default void initFromStack(ItemStack stack) {
         PartAssembly fromStack = PartAssembly.readFromStack(stack);
         if (fromStack != null) {
@@ -21,8 +21,20 @@ public interface IAssembledMachine {
         }
     }
 
-    /** ブロックをアイテムとして回収するとき、現在のパーツ構成を保存する。 */
     default void writeToStack(ItemStack stack) {
         getParts().writeToStack(stack);
+    }
+
+    default boolean shouldEmitSpectralLight() {
+        return false;
+    }
+
+    @Nullable
+    default Map<ResourceLocation, Integer> getCachedTraits() {
+        return Collections.emptyMap();
+    }
+
+    default MachineTraitEffects.TraitState getTraitState() {
+        return null;
     }
 }

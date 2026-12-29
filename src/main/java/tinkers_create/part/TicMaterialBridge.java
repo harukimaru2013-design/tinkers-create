@@ -12,25 +12,19 @@ import slimeknights.tconstruct.tools.stats.StatlessMaterialStats;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * TConstruct本体の MaterialRegistry から「実際の素材データ」を読み取る橋渡しクラス。
- *  - ヘッド用ステータス(耐久値・採掘速度) … FRAMEとCOREが使う
- *  - 幸運系トレイト(ModifierEntry)         … COREの素材から取得する。DRIVETRAINとは無関係
- */
 public final class TicMaterialBridge {
 
     private static final String TCONSTRUCT_MODID = "tconstruct";
 
-    /** DRIVETRAINの素材データ用。幸運トレイトの取得には使用しない。 */
     public static final MaterialStatsId DRIVETRAIN_STAT =
             StatlessMaterialStats.BINDING.getIdentifier();
 
-    /** 幸運(Fortune)相当として扱うTiCの特性ID。 */
     private static final List<ResourceLocation> FORTUNE_LIKE_TRAITS = List.of(
             ResourceLocation.fromNamespaceAndPath("tconstruct", "fortune"),
             ResourceLocation.fromNamespaceAndPath("tconstruct", "fortunate"),
             ResourceLocation.fromNamespaceAndPath("tconstruct", "looting"),
-            ResourceLocation.fromNamespaceAndPath("tconstruct", "looter")
+            ResourceLocation.fromNamespaceAndPath("tconstruct", "looter"),
+            ResourceLocation.fromNamespaceAndPath("ticex", "cosmic_luck")
     );
 
     public static boolean isTinkersLoaded() {
@@ -48,7 +42,6 @@ public final class TicMaterialBridge {
         }
     }
 
-    /** COREのヘッド用ステータスに設定された幸運系トレイトの合計レベル。 */
     public static int getCoreFortuneLikeLevel(ResourceLocation materialId) {
         if (!isTinkersLoaded()) {
             return 0;

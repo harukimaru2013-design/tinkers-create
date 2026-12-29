@@ -1,0 +1,9 @@
+{
+  "parent": "create:block/mechanical_mixer/pole",
+  "ambientocclusion": false,
+  "textures": {
+    "6": "avaritia:block/resource/infinity",
+    "mechanical_press_pole": "avaritia:block/resource/infinity",
+    "particle": "avaritia:block/resource/infinity"
+  }
+}

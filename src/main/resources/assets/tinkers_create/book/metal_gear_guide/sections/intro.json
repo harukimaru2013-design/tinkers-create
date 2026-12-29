@@ -1,0 +1,12 @@
+[
+  {
+    "name": "welcome",
+    "type": "mantle:text",
+    "data": "intro/welcome.json"
+  },
+  {
+    "name": "durability",
+    "type": "mantle:text",
+    "data": "intro/durability.json"
+  }
+]

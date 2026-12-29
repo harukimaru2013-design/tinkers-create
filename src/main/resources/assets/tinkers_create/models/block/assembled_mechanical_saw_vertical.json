@@ -1,0 +1,340 @@
+{
+  "textures": {
+    "gearbox_top": "tinkers_create:block/assembled_press_casing_top",
+    "gearbox": "tinkers_create:block/assembled_press_casing",
+    "andesite_casing_short": "tinkers_create:block/assembled_deployer_casing_short",
+    "particle": "create:block/mechanical_saw_top",
+    "mechanical_saw_top": "create:block/mechanical_saw_top"
+  },
+  "elements": [
+    {
+      "name": "Bottom",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#gearbox_top",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gearbox_top",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#gearbox_top",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "Inner",
+      "from": [
+        2,
+        2,
+        0.95
+      ],
+      "to": [
+        14,
+        12,
+        15.05
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            4,
+            14,
+            14
+          ],
+          "texture": "#gearbox",
+          "tintindex": 1
+        },
+        "south": {
+          "uv": [
+            2,
+            4,
+            14,
+            14
+          ],
+          "texture": "#gearbox",
+          "tintindex": 1
+        },
+        "up": {
+          "uv": [
+            2,
+            1,
+            14,
+            15
+          ],
+          "texture": "#mechanical_saw_top",
+          "tintindex": 1
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            12,
+            14
+          ],
+          "texture": "#gearbox",
+          "tintindex": 1
+        }
+      }
+    },
+    {
+      "name": "Side",
+      "from": [
+        0,
+        2,
+        0
+      ],
+      "to": [
+        2,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            4,
+            16,
+            14
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            10
+          ],
+          "texture": "#gearbox_top",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            4,
+            2,
+            14
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            4,
+            16,
+            14
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "rotation": 270,
+          "texture": "#gearbox_top",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "Side2",
+      "from": [
+        14,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            4,
+            2,
+            14
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            4,
+            16,
+            14
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            14,
+            4,
+            16,
+            14
+          ],
+          "texture": "#andesite_casing_short",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            10
+          ],
+          "texture": "#gearbox_top",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "rotation": 270,
+          "texture": "#gearbox_top",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "name": "Top",
+      "from": [
+        0,
+        12,
+        1.95
+      ],
+      "to": [
+        16,
+        13,
+        14.05
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            16,
+            2,
+            0,
+            3
+          ],
+          "texture": "#mechanical_saw_top",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            2,
+            1,
+            14
+          ],
+          "rotation": 90,
+          "texture": "#mechanical_saw_top",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            13,
+            16,
+            14
+          ],
+          "texture": "#mechanical_saw_top",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            15,
+            2,
+            16,
+            14
+          ],
+          "rotation": 270,
+          "texture": "#mechanical_saw_top",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            2,
+            16,
+            14
+          ],
+          "texture": "#mechanical_saw_top",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "type": "tinkers_create:machine_assembly",
+  "result": "tinkers_create:assembled_millstone",
+  "core_tag": "tinkers_create:press_core_blocks",
+  "drivetrain_item": "tinkers_create:material_gear"
+}

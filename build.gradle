@@ -124,13 +124,16 @@ minecraft {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
-    maven { url = "https://maven.createmod.net" } // Create, Ponder, Flywheel
-    maven { url = "https://maven.ithundxr.dev/mirror" } // Registrate
-    maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" } // ForgeConfigAPIPort
     maven {
-        url = "https://cursemaven.com" // Tinkers' Construct, Mantle
+        url = "https://cursemaven.com" // Tinkers' Construct, Mantle, TiCEX, AddonAPI
         content { includeGroup "curse.maven" }
     }
+    maven { url = "https://maven.createmod.net" } // Create, Ponder, Flywheel
+    maven {
+        url = "https://maven.ithundxr.dev/mirror" // Registrate
+        content { excludeGroup "curse.maven" }
+    }
+    maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" } // ForgeConfigAPIPort
 }
 
 dependencies {
@@ -152,6 +155,22 @@ dependencies {
     // Tinkers' Construct
     implementation(fg.deobf("curse.maven:tinkers-construct-74072:8944121"))
     implementation(fg.deobf("curse.maven:mantle-74924:8809819"))// http://www.gradle.org/docs/current/userguide/dependency_management.html
+
+    // TiCEX & Moff's AddonAPI-DynLoad (optional)
+    compileOnly(fg.deobf("curse.maven:ticex-tinkers-construct-ex-1242469:10405077"))
+    compileOnly(fg.deobf("curse.maven:moffs-addonapi-dynload-1242459:8143523"))
+    // TiCEX 0.7.2 の GatherDataEvent が未導入の Botania (ManaInfusionProvider) を参照して落ちるため、
+    // runData 実行時のみ runtimeOnly から除外する。runClient 等では通常通り読み込まれる。
+    def isDataRun = gradle.startParameter.taskNames.any {
+        def n = it.toLowerCase()
+        n.contains('rundata') || n.contains('preparerundata')
+    }
+    if (!isDataRun) {
+        runtimeOnly(fg.deobf("curse.maven:ticex-tinkers-construct-ex-1242469:10405077"))
+        runtimeOnly(fg.deobf("curse.maven:moffs-addonapi-dynload-1242459:8143523"))
+    }
+    // Re:Avaritia (optional, runClient で TiCEX の infinity 等の素材を有効化するため & runData でインフィニティ鋸刃テクスチャ生成に使用)
+    runtimeOnly(fg.deobf("curse.maven:re-avaritia-623969:7647188"))
 
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 

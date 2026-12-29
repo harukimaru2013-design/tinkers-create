@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "tinkers_create:block/seared_blaze_burner"
+      }
+    }
+  ]
+}

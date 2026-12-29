@@ -1,0 +1,15 @@
+[
+  {
+    "name": "intro",
+    "data": "sections/intro.json",
+    "icon": {
+      "item": {
+        "type": "forge:nbt",
+        "item": "tinkers_create:material_gear",
+        "nbt": {
+          "Material": "tconstruct:iron"
+        }
+      }
+    }
+  }
+]

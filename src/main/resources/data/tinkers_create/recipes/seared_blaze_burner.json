@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "create:blaze_burner"
+    },
+    {
+      "item": "tconstruct:seared_glass"
+    }
+  ],
+  "result": {
+    "item": "tinkers_create:seared_blaze_burner"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:basin_casting_material",
+  "cast": {
+    "item": "tinkers_create:whisk_block_cast"
+  },
+  "cast_consumed": false,
+  "item_cost": 5,
+  "result": "tinkers_create:material_mixer_head"
+}

@@ -20,38 +20,32 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * 実行時(クライアント起動・リソースリロード時)にメモリ上でテクスチャを動的生成する。
- * Create由来のブロックテクスチャはユーザーの環境にあるCreate本体から読み込み、
- * グレースケール化・パレット変換を行うため、配布JARにCreateの改変画像を含めない。
- */
 public final class DynamicTextureGenerator {
 
     private static final int MIN_GREY = 63;
     private static final int MAX_GREY = 255;
 
-    /** Create側テクスチャからの1対1マッピング (tinkers_create のベース名 -> create の textures/ からの相対パス) */
-    private static final Map<String, String> CREATE_BLOCK_SOURCES = Map.of(
-            "block/assembled_press_bottom", "block/mechanical_press_bottom.png",
-            "block/assembled_press_casing", "block/gearbox.png",
-            "block/assembled_press_casing_top", "block/gearbox_top.png",
-            "block/assembled_press_head", "block/mechanical_press_head.png",
-            "block/assembled_press_pole", "block/mechanical_press_pole.png",
-            "block/assembled_press_side", "block/mechanical_press_side.png",
-            "block/assembled_press_top", "block/mechanical_press_top.png",
-            "block/material_casing", "block/brass_casing.png",
-            "block/material_shaft_axis", "block/axis.png",
-            "block/material_shaft_axis_top", "block/axis_top.png"
-    );
-
-    private static final List<String> CAST_PARTS = List.of(
-            "item/frame_part",
-            "item/drivetrain_part"
-    );
-
-    private static final Map<String, GreyToColorPalette> CAST_PALETTES = Map.of(
-            "gold_cast", GreyToColorPalette.fromBaseColor(0xE3B341),
-            "sand_cast", GreyToColorPalette.fromBaseColor(0xD8C58A)
+    private static final Map<String, String> CREATE_BLOCK_SOURCES = Map.ofEntries(
+            Map.entry("block/assembled_press_bottom", "block/mechanical_press_bottom.png"),
+            Map.entry("block/assembled_press_casing", "block/gearbox.png"),
+            Map.entry("block/assembled_press_casing_top", "block/gearbox_top.png"),
+            Map.entry("block/assembled_press_head", "block/mechanical_press_head.png"),
+            Map.entry("block/assembled_press_pole", "block/mechanical_press_pole.png"),
+            Map.entry("block/assembled_press_side", "block/mechanical_press_side.png"),
+            Map.entry("block/assembled_press_top", "block/mechanical_press_top.png"),
+            Map.entry("block/material_casing", "block/brass_casing.png"),
+            Map.entry("block/material_shaft_axis", "block/axis.png"),
+            Map.entry("block/material_shaft_axis_top", "block/axis_top.png"),
+            Map.entry("block/assembled_mixer_head", "block/mixer_head.png"),
+            Map.entry("block/assembled_mixer_pole_base", "block/waterwheel_metal.png"),
+            Map.entry("item/material_mixer_head", "item/whisk.png"),
+            Map.entry("block/material_gear", "block/cogwheel.png"),
+            Map.entry("block/assembled_deployer_piston_bottom", "block/piston_bottom.png"),
+            Map.entry("block/assembled_deployer_piston_inner", "block/piston_inner.png"),
+            Map.entry("block/assembled_deployer_casing_piston", "block/andesite_casing_piston.png"),
+            Map.entry("block/assembled_deployer_casing_short", "block/andesite_casing_short.png"),
+            Map.entry("block/assembled_deployer_hand", "block/deployer.png"),
+            Map.entry("item/material_hand", "item/brass_hand.png")
     );
 
     private static final List<String> ALL_BASES = List.of(
@@ -65,9 +59,17 @@ public final class DynamicTextureGenerator {
             "block/material_casing",
             "block/material_shaft_axis",
             "block/material_shaft_axis_top",
-            "item/assembled_mechanical_press",
-            "item/frame_part",
-            "item/drivetrain_part"
+            "block/assembled_mixer_head",
+            "block/assembled_mixer_pole_base",
+            "item/material_mixer_head",
+            "block/material_gear",
+            "block/assembled_deployer_piston_bottom",
+            "block/assembled_deployer_piston_inner",
+            "block/assembled_deployer_casing_piston",
+            "block/assembled_deployer_casing_short",
+            "block/assembled_deployer_hand",
+            "item/material_hand",
+            "item/assembled_mechanical_press"
     );
 
     private static final Map<ResourceLocation, byte[]> PNG_CACHE = new ConcurrentHashMap<>();
@@ -76,7 +78,6 @@ public final class DynamicTextureGenerator {
 
     private DynamicTextureGenerator() {}
 
-    /** DataGenで出力するテクスチャの一覧(ブロックベース8種 + ブロックの素材別 + 鋳型6種 + パーツの素材別)。 */
     public static Set<ResourceLocation> listAtlasTextures() {
         Set<ResourceLocation> result = new LinkedHashSet<>();
         Map<ResourceLocation, GreyToColorPalette> palettes = MaterialPalettes.all();
@@ -85,17 +86,6 @@ public final class DynamicTextureGenerator {
             result.add(ResourceLocation.fromNamespaceAndPath(TinkersCreate.MODID, "textures/" + base + ".png"));
             for (ResourceLocation matId : palettes.keySet()) {
                 String path = "textures/" + base + "_" + matId.getNamespace() + "_"
-                        + matId.getPath().replace('/', '_') + ".png";
-                result.add(ResourceLocation.fromNamespaceAndPath(TinkersCreate.MODID, path));
-            }
-        }
-        for (String part : CAST_PARTS) {
-            for (String cast : CAST_PALETTES.keySet()) {
-                result.add(ResourceLocation.fromNamespaceAndPath(
-                        TinkersCreate.MODID, "textures/" + part + "_" + cast + ".png"));
-            }
-            for (ResourceLocation matId : palettes.keySet()) {
-                String path = "textures/" + part + "_" + matId.getNamespace() + "_"
                         + matId.getPath().replace('/', '_') + ".png";
                 result.add(ResourceLocation.fromNamespaceAndPath(TinkersCreate.MODID, path));
             }
@@ -109,7 +99,6 @@ public final class DynamicTextureGenerator {
         materialTextureLookup = null;
     }
 
-    /** 指定された ResourceLocation が動的生成対象なら PNG バイト列を返す。対象外なら null。 */
     @Nullable
     public static byte[] getTextureBytes(ResourceLocation location) {
         if (!TinkersCreate.MODID.equals(location.getNamespace())) {
@@ -135,23 +124,11 @@ public final class DynamicTextureGenerator {
 
     @Nullable
     private static byte[] generateRelative(String rel) {
-        // 1. Create由来のブロックベーステクスチャ (グレースケール)
         if (CREATE_BLOCK_SOURCES.containsKey(rel)) {
             BufferedImage base = getBaseImage(rel);
             return base != null ? toPng(base) : null;
         }
 
-        // 2. 鋳型テクスチャ (<part>_{gold_cast,sand_cast})
-        for (String part : CAST_PARTS) {
-            for (Map.Entry<String, GreyToColorPalette> cast : CAST_PALETTES.entrySet()) {
-                if (rel.equals(part + "_" + cast.getKey())) {
-                    BufferedImage base = getBaseImage(part);
-                    return base != null ? toPng(cast.getValue().apply(base)) : null;
-                }
-            }
-        }
-
-        // 3. 素材別テクスチャ (<base>_<ns>_<mat>) のオンデマンド生成
         Map<String, ResourceLocation> lookup = getMaterialTextureLookup();
         if (lookup.containsKey(rel)) {
             for (String baseName : ALL_BASES) {
@@ -226,10 +203,6 @@ public final class DynamicTextureGenerator {
         }
     }
 
-    /**
-     * Createの mechanical_press_head.png (側面[1,0..11,4], 上下面[1,5..11,15]) を
-     * tinkers_create の assembled_press_head モデルUV ([0,0..10,4], [0,4..10,14]) に合わせて配置する。
-     */
     private static BufferedImage extractPressHeadLayout(BufferedImage raw) {
         int w = raw.getWidth();
         int h = raw.getHeight();
@@ -251,7 +224,6 @@ public final class DynamicTextureGenerator {
         }
     }
 
-    /** 透過以外の画素輝度を [63, 255] のグレースケールに正規化する。 */
     private static BufferedImage toNormalizedGrayscale(BufferedImage src) {
         int w = src.getWidth();
         int h = src.getHeight();

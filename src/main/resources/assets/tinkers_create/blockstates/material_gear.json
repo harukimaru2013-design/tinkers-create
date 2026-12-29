@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "axis=x,waterlogged=false": {
+      "model": "tinkers_create:block/material_gear",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,waterlogged=true": {
+      "model": "tinkers_create:block/material_gear",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,waterlogged=false": {
+      "model": "tinkers_create:block/material_gear"
+    },
+    "axis=y,waterlogged=true": {
+      "model": "tinkers_create:block/material_gear"
+    },
+    "axis=z,waterlogged=false": {
+      "model": "tinkers_create:block/material_gear",
+      "x": 90
+    },
+    "axis=z,waterlogged=true": {
+      "model": "tinkers_create:block/material_gear",
+      "x": 90
+    }
+  }
+}

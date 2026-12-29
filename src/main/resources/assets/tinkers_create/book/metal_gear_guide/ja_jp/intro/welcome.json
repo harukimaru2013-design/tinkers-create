@@ -1,0 +1,38 @@
+{
+  "title": "金属歯車のすすめ",
+  "text": [
+    {
+      "text": "Tinkers' Create の機械設計ガイドへようこそ！",
+      "bold": true
+    },
+    {
+      "text": "この本では、組み立て式機械に使用できる各素材の SU倍率・RPM倍率・特性効果を確認できます。",
+      "paragraph": true
+    },
+    {
+      "text": "・SU倍率: 応力の影響xSU倍率xRPM",
+      "paragraph": true,
+      "tooltip": [
+        "不可壊は 0倍"
+      ]
+    },
+    {
+      "text": "・RPM倍率: 原動機のRPMxRPM倍率",
+      "paragraph": true,
+      "tooltip": [
+        "原動機のRPMxRPM倍率が機械の動作速度になりSUは機械の動作RPMから計算される"
+      ]
+    },
+    {
+      "text": "・クリティカル確率: 発動すると加工が1回貫通し、2つ同時に加工できます。",
+      "paragraph": true,
+      "tooltip": [
+        "貫通加工やUnravelなどの特性により3つ加工することもできる"
+      ]
+    },
+    {
+      "text": "・特性効果: 「汎用素材」から確認",
+      "paragraph": true
+    }
+  ]
+}

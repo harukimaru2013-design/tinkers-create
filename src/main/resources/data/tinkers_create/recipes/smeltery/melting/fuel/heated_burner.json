@@ -1,0 +1,10 @@
+{
+  "type": "tconstruct:melting_fuel",
+  "duration": 200,
+  "fluid": {
+    "amount": 50,
+    "fluid": "tinkers_create:heated_fuel"
+  },
+  "rate": 15,
+  "temperature": 1500
+}

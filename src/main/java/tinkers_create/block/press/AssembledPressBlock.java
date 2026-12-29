@@ -18,12 +18,6 @@ import java.util.List;
 
 import javax.annotation.Nullable;
 
-/**
- * Create の MechanicalPressBlock をほぼそのまま継承。
- * 変更点は BlockEntity の差し替えと、設置時にアイテムNBTのパーツ構成を
- * BlockEntity へ引き継ぐ setPlacedBy のみ。
- * 当たり判定・設置方向ロジック等は親クラス(HorizontalKineticBlock)のものをそのまま使う。
- */
 public class AssembledPressBlock extends MechanicalPressBlock {
 
     public AssembledPressBlock(Properties properties) {
@@ -42,8 +36,8 @@ public class AssembledPressBlock extends MechanicalPressBlock {
         }
     }
 
-    /** 中クリック(ピックブロック)で取るアイテムにも、パーツ構成を引き継ぐ */
     @Override
+    @SuppressWarnings("deprecation")
     public ItemStack getCloneItemStack(BlockGetter level, BlockPos pos, BlockState state) {
         ItemStack stack = super.getCloneItemStack(level, pos, state);
         if (level.getBlockEntity(pos) instanceof IAssembledMachine machine) {
@@ -52,8 +46,8 @@ public class AssembledPressBlock extends MechanicalPressBlock {
         return stack;
     }
 
-    /** 破壊ドロップにもTiC modifierのNBTを引き継ぐ。 */
     @Override
+    @SuppressWarnings("deprecation")
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
         List<ItemStack> drops = super.getDrops(state, builder);
         BlockEntity be = builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
@@ -71,12 +65,6 @@ public class AssembledPressBlock extends MechanicalPressBlock {
         return tinkers_create.registry.TCItems.ASSEMBLED_PRESS_ITEM.get();
     }
 
-    /**
-     * 親は IBE<MechanicalPressBlockEntity> を実装しているため、戻り値は Class<MechanicalPressBlockEntity> で
-     * なければならない(ジェネリクスは不変なので Class<AssembledPressBlockEntity> では型が合わない)。
-     * AssembledPressBlockEntity は MechanicalPressBlockEntity のサブクラスなので、
-     * IBE#getBlockEntity() 等の instanceof 判定はそのまま通る。
-     */
     @Override
     public Class<MechanicalPressBlockEntity> getBlockEntityClass() {
         return MechanicalPressBlockEntity.class;
@@ -85,5 +73,14 @@ public class AssembledPressBlock extends MechanicalPressBlock {
     @Override
     public BlockEntityType<? extends MechanicalPressBlockEntity> getBlockEntityType() {
         return TCBlockEntities.ASSEMBLED_PRESS.get();
+    }
+
+    @Override
+    public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
+        BlockEntity be = level.getBlockEntity(pos);
+        if (be instanceof IAssembledMachine machine && machine.shouldEmitSpectralLight()) {
+            return 15;
+        }
+        return super.getLightEmission(state, level, pos);
     }
 }

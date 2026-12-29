@@ -1,5 +1,6 @@
 package tinkers_create.client;
 
+import com.simibubi.create.content.logistics.depot.DepotRenderer;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.ItemStack;
@@ -16,6 +17,8 @@ import slimeknights.tconstruct.library.materials.definition.MaterialVariantId;
 import slimeknights.tconstruct.library.tools.part.IMaterialItem;
 import tinkers_create.TinkersCreate;
 import tinkers_create.block.casing.MaterialCasingBlockEntity;
+import tinkers_create.client.book.MetalGearGuideBook;
+import tinkers_create.block.gear.MaterialGearBlockEntity;
 import tinkers_create.block.shaft.MaterialShaftBlockEntity;
 import tinkers_create.machine.IAssembledMachine;
 import tinkers_create.part.PartAssembly;
@@ -25,7 +28,6 @@ import tinkers_create.registry.TCItems;
 
 import javax.annotation.Nullable;
 
-/** クライアント専用の登録(レンダラー・Visual・色)。 */
 @Mod.EventBusSubscriber(modid = TinkersCreate.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class TCClientSetup {
 
@@ -34,11 +36,24 @@ public final class TCClientSetup {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            MetalGearGuideBook.init();
             SimpleBlockEntityVisualizer.builder(TCBlockEntities.ASSEMBLED_PRESS.get())
                     .factory(AssembledPressVisual::new)
                     .apply();
+            SimpleBlockEntityVisualizer.builder(TCBlockEntities.ASSEMBLED_MIXER.get())
+                    .factory(AssembledMixerVisual::new)
+                    .apply();
+            SimpleBlockEntityVisualizer.builder(TCBlockEntities.ASSEMBLED_MILLSTONE.get())
+                    .factory(AssembledMillstoneVisual::new)
+                    .apply();
             SimpleBlockEntityVisualizer.builder(TCBlockEntities.MATERIAL_SHAFT.get())
                     .factory(MaterialShaftVisual::new)
+                    .apply();
+            SimpleBlockEntityVisualizer.builder(TCBlockEntities.MATERIAL_GEAR.get())
+                    .factory(MaterialGearVisual::new)
+                    .apply();
+            SimpleBlockEntityVisualizer.builder(TCBlockEntities.ASSEMBLED_SAW.get())
+                    .factory(AssembledSawVisual::new)
                     .apply();
         });
     }
@@ -46,25 +61,44 @@ public final class TCClientSetup {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(TCBlockEntities.ASSEMBLED_PRESS.get(), AssembledPressRenderer::new);
+        event.registerBlockEntityRenderer(TCBlockEntities.ASSEMBLED_MIXER.get(), AssembledMixerRenderer::new);
+        event.registerBlockEntityRenderer(TCBlockEntities.ASSEMBLED_MILLSTONE.get(), AssembledMillstoneRenderer::new);
         event.registerBlockEntityRenderer(TCBlockEntities.MATERIAL_SHAFT.get(), MaterialShaftRenderer::new);
+        event.registerBlockEntityRenderer(TCBlockEntities.MATERIAL_GEAR.get(), MaterialGearRenderer::new);
+        event.registerBlockEntityRenderer(TCBlockEntities.SEARED_BLAZE_BURNER.get(), SearedBlazeBurnerRenderer::new);
+        event.registerBlockEntityRenderer(TCBlockEntities.HEAT_DEPOT.get(), DepotRenderer::new);
+        event.registerBlockEntityRenderer(TCBlockEntities.ASSEMBLED_DEPLOYER.get(), AssembledDeployerRenderer::new);
+        event.registerBlockEntityRenderer(TCBlockEntities.SEARED_BASIN.get(), SearedBasinRenderer::new);
+        event.registerBlockEntityRenderer(TCBlockEntities.ASSEMBLED_SAW.get(), AssembledSawRenderer::new);
     }
 
     @SubscribeEvent
     public static void blockColors(RegisterColorHandlersEvent.Block event) {
         event.register(TCClientSetup::pressBlockColor, TCBlocks.ASSEMBLED_PRESS.get());
+        event.register(TCClientSetup::pressBlockColor, TCBlocks.ASSEMBLED_MIXER.get());
+        event.register(TCClientSetup::pressBlockColor, TCBlocks.ASSEMBLED_MILLSTONE.get());
+        event.register(TCClientSetup::pressBlockColor, TCBlocks.ASSEMBLED_DEPLOYER.get());
+        event.register(TCClientSetup::pressBlockColor, TCBlocks.ASSEMBLED_SAW.get());
         event.register(TCClientSetup::casingBlockColor, TCBlocks.MATERIAL_CASING.get());
         event.register(TCClientSetup::shaftBlockColor, TCBlocks.MATERIAL_SHAFT.get());
+        event.register(TCClientSetup::gearBlockColor, TCBlocks.MATERIAL_GEAR.get());
     }
 
     @SubscribeEvent
     public static void itemColors(RegisterColorHandlersEvent.Item event) {
-        // パーツアイテムは tconstruct:material モデルローダーが素材別テクスチャ/色を担当する
         event.register(TCClientSetup::pressItemColor, TCItems.ASSEMBLED_PRESS_ITEM.get());
+        event.register(TCClientSetup::pressItemColor, TCItems.ASSEMBLED_MIXER_ITEM.get());
+        event.register(TCClientSetup::pressItemColor, TCItems.ASSEMBLED_MILLSTONE_ITEM.get());
+        event.register(TCClientSetup::pressItemColor, TCItems.ASSEMBLED_DEPLOYER_ITEM.get());
+        event.register(TCClientSetup::pressItemColor, TCItems.ASSEMBLED_SAW_ITEM.get());
+        event.register(TCClientSetup::shaftItemColor, TCItems.MATERIAL_MIXER_HEAD.get());
+        event.register(TCClientSetup::shaftItemColor, TCItems.MATERIAL_HAND.get());
+        event.register(TCClientSetup::shaftItemColor, TCItems.MATERIAL_SAW.get());
+        event.register(TCClientSetup::shaftItemColor, TCItems.MATERIAL_GEAR.get());
         event.register(TCClientSetup::casingItemColor, TCItems.MATERIAL_CASING.get());
         event.register(TCClientSetup::shaftItemColor, TCItems.MATERIAL_SHAFT.get());
     }
 
-    // ブロック: tintindex 0=ケーシング, 1=バインド
     private static int pressBlockColor(BlockState state, @Nullable BlockAndTintGetter level,
                                        @Nullable BlockPos pos, int tintIndex) {
         if (level == null || pos == null || !(level.getBlockEntity(pos) instanceof IAssembledMachine be)) {
@@ -77,7 +111,6 @@ public final class TCClientSetup {
         };
     }
 
-    // アイテム(完成プレス): 3Dモデル。tintindex 0=ケーシング(FRAME), 1=中央・ポール(DRIVETRAIN), 2=ヘッド(CORE)
     private static int pressItemColor(ItemStack stack, int tintIndex) {
         PartAssembly parts = PartAssembly.readFromStack(stack);
         if (parts == null) {
@@ -113,6 +146,16 @@ public final class TCClientSetup {
                                         @Nullable BlockPos pos, int tintIndex) {
         if (tintIndex != 0 || level == null || pos == null
                 || !(level.getBlockEntity(pos) instanceof MaterialShaftBlockEntity be)) {
+            return WHITE;
+        }
+        MaterialVariantId mat = be.getMaterial();
+        return MaterialId.UNKNOWN.equals(mat) ? WHITE : TCMaterialColors.get(mat.getId());
+    }
+
+    private static int gearBlockColor(BlockState state, @Nullable BlockAndTintGetter level,
+                                      @Nullable BlockPos pos, int tintIndex) {
+        if (tintIndex != 0 || level == null || pos == null
+                || !(level.getBlockEntity(pos) instanceof MaterialGearBlockEntity be)) {
             return WHITE;
         }
         MaterialVariantId mat = be.getMaterial();

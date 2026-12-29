@@ -1,0 +1,38 @@
+{
+  "title": "Guide to Metal Gears",
+  "text": [
+    {
+      "text": "Welcome to the Tinkers' Create engineering guide!",
+      "bold": true
+    },
+    {
+      "text": "Check SU multipliers, RPM multipliers, and trait effects for every material usable in assembled machines.",
+      "paragraph": true
+    },
+    {
+      "text": "- SU Multiplier: Stress Impact x SU Mult x RPM",
+      "paragraph": true,
+      "tooltip": [
+        "Unbreakable is 0x"
+      ]
+    },
+    {
+      "text": "- RPM Multiplier: Source RPM x RPM Mult",
+      "paragraph": true,
+      "tooltip": [
+        "Source RPM x RPM Mult becomes machine speed, and SU is calculated from machine speed"
+      ]
+    },
+    {
+      "text": "- Critical Chance: when triggered, processing pierces once to process 2 items at once.",
+      "paragraph": true,
+      "tooltip": [
+        "With traits like Pierce or Unravel, you can process 3 items at once."
+      ]
+    },
+    {
+      "text": "- Traits: open the General Materials section",
+      "paragraph": true
+    }
+  ]
+}

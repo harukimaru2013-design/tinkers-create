@@ -1,0 +1,18 @@
+{
+  "modules": [
+    {
+      "type": "tconstruct:base_stats",
+      "stats": {
+        "tconstruct:mining_speed": 6.0,
+        "tconstruct:durability": 1000.0
+      }
+    },
+    {
+      "type": "tconstruct:modifier_slots",
+      "slots": {
+        "upgrades": 8,
+        "abilities": 3
+      }
+    }
+  ]
+}

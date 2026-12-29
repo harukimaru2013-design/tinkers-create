@@ -2,17 +2,10 @@ package tinkers_create.client.texture;
 
 import java.awt.image.BufferedImage;
 
-/**
- * 灰色 → 色 の対応表(パレット)による画像変換。TiCの grey_to_color と同じ考え方:
- *  1. 画素の灰色 = R・G・Bの最大値
- *  2. パレットの前後の点の間を線形補間して色を決める
- *  3. 元の画素で灰色より暗いチャンネルは、同じ比率で暗くする
- *  4. アルファは保持する(半透明は掛け合わせる)
- */
 public final class GreyToColorPalette {
 
-    private final int[] greys;   // 昇順
-    private final int[] colors;  // ARGB
+    private final int[] greys;
+    private final int[] colors;
 
     public GreyToColorPalette(int[] greys, int[] colors) {
         if (greys.length == 0 || greys.length != colors.length) {
@@ -22,10 +15,9 @@ public final class GreyToColorPalette {
         this.colors = colors;
     }
 
-    /** 基準色1つからパレットを作る(TiCにデータが無い素材・鋳型用)。63〜216を暗→明に、255は白寄りにする。 */
     public static GreyToColorPalette fromBaseColor(int rgb) {
         int[] greys = {0, 63, 102, 140, 178, 216, 255};
-        double[] factor = {0.0, 0.30, 0.50, 0.70, 0.85, 1.00, -0.40}; // 負の値 = 白に向けて混ぜる割合
+        double[] factor = {0.0, 0.30, 0.50, 0.70, 0.85, 1.00, -0.40};
         int[] colors = new int[greys.length];
         for (int i = 0; i < greys.length; i++) {
             colors[i] = 0xFF000000 | shade(rgb, factor[i]);
@@ -38,7 +30,7 @@ public final class GreyToColorPalette {
         if (f >= 0) {
             return ((int) (r * f) << 16) | ((int) (g * f) << 8) | (int) (b * f);
         }
-        double t = -f; // 白へ混ぜる割合
+        double t = -f;
         return ((int) (r + (255 - r) * t) << 16) | ((int) (g + (255 - g) * t) << 8) | (int) (b + (255 - b) * t);
     }
 

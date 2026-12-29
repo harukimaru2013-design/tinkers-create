@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B B",
+    "BCB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "tconstruct:seared_brick"
+    },
+    "C": {
+      "item": "create:basin"
+    }
+  },
+  "result": {
+    "item": "tinkers_create:seared_basin"
+  }
+}

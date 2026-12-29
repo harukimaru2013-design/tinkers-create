@@ -16,5 +16,8 @@ public final class TCRecipeSerializers {
     public static final RegistryObject<RecipeSerializer<MachineAssemblyRecipe>> MACHINE_ASSEMBLY =
             SERIALIZERS.register("machine_assembly", MachineAssemblySerializer::new);
 
+    public static final RegistryObject<RecipeSerializer<tinkers_create.recipe.SearedAlloyRecipe>> SEARED_ALLOY =
+            SERIALIZERS.register("seared_alloy", tinkers_create.recipe.SearedAlloyRecipe.Serializer::new);
+
     private TCRecipeSerializers() {}
 }
